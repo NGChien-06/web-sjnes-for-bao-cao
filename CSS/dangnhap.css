@@ -1044,3 +1044,7 @@ body.auth-lock {
         font-size: 0.78rem;
     }
 }
+
+.auth-dialog   { max-height: 92dvh; }
+.admin-sidebar { height: 100dvh; }
+.admin-panel-head { flex-wrap: wrap; }

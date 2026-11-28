@@ -966,17 +966,23 @@ body.crt-active::after {
 .controller-hint {
     background: rgba(18, 24, 38, 0.7);
     border: 1px solid var(--border-color);
-    padding: 10px 20px;
-    border-radius: 999px;
+    padding: 12px 24px;
+    border-radius: 24px;
     font-size: 0.85rem;
     color: var(--text-secondary);
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: block;
+    text-align: center;
+    line-height: 1.8;
+    max-width: 100%;
+}
+
+.controller-hint i {
+    margin-right: 6px;
 }
 
 .controller-hint b {
     color: var(--accent-cyan);
+    white-space: nowrap;
 }
 
 /* --- Architecture Section --- */
@@ -1596,3 +1602,265 @@ kbd {
         height: 11px;
     }
 }
+
+/* ==========================================================================
+   RESPONSIVE BỔ SUNG - hiển thị đúng ở mọi kích thước cửa sổ
+   (màn lớn, laptop, tablet dọc/ngang, điện thoại dọc/ngang, cửa sổ thu nhỏ)
+   ========================================================================== */
+
+/* --- A. Chống tràn ngang & vỡ chữ (áp dụng cho mọi cỡ màn hình) --- */
+img, svg, video, canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Ô con của lưới được phép co nhỏ lại, không bị nội dung dài ép rộng ra */
+.hero-stats > *,
+.features-grid > *,
+.about-grid > *,
+.arch-col > *,
+.download-options > *,
+.req-items > *,
+.footer-container > * {
+    min-width: 0;
+}
+
+/* Tiêu đề và chữ dài tự xuống dòng thay vì chèn ra ngoài khung */
+h1, h2, h3 {
+    overflow-wrap: anywhere;
+}
+
+/* Chữ/chuỗi dài (link, đường dẫn) tự xuống dòng thay vì chèn ra ngoài khung */
+.feature-card,
+.about-card,
+.download-card,
+.arch-block,
+.footer-container {
+    overflow-wrap: anywhere;
+}
+
+/* Ô chứa lệnh git clone: dài quá thì cuộn ngang bên trong ô, không đẩy cả trang */
+.clone-box {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.clone-box code {
+    min-width: 0;
+    flex: 1;
+}
+
+/* --- B. Cửa sổ <= 1100px: gom menu thành nút 3 gạch (tránh menu bị rớt 2 dòng) --- */
+@media (max-width: 1100px) {
+    .main-header .mobile-toggle {
+        display: block;
+    }
+
+    .main-header .nav-menu {
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        max-height: calc(100vh - var(--header-height));
+        overflow-y: auto;
+        background: rgba(11, 15, 25, 0.98);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 24px;
+        gap: 14px;
+        border-bottom: 1px solid var(--border-color);
+        display: none;
+    }
+
+    .main-header .nav-menu.open {
+        display: flex;
+    }
+
+    .main-header .nav-menu .nav-link {
+        width: 100%;
+        padding: 10px 14px;
+        font-size: 0.95rem;
+    }
+
+    .main-header .nav-menu .nav-btn-download {
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+/* --- C. Cửa sổ <= 768px (tablet dọc, điện thoại ngang) --- */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .hero-section {
+        padding-bottom: 56px;
+    }
+}
+
+/* --- D. Cửa sổ <= 600px (điện thoại dọc): thẻ tính năng xếp 1 cột --- */
+@media (max-width: 600px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .pixel-text {
+        font-size: 1.5rem;
+    }
+
+    .download-card {
+        padding: 26px 20px;
+    }
+
+    .clone-box {
+        flex-wrap: wrap;
+    }
+}
+
+/* --- E. Cửa sổ <= 400px (điện thoại nhỏ, cửa sổ rất hẹp) --- */
+@media (max-width: 400px) {
+    .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .hero-title {
+        font-size: 1.75rem;
+    }
+
+    .pixel-text {
+        font-size: 1.2rem;
+    }
+
+    .hero-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .nes-controller {
+        padding: 12px 8px;
+    }
+
+    .ab-buttons {
+        gap: 6px;
+        padding: 6px 8px;
+    }
+
+    .controller-hint {
+        padding: 10px 14px;
+        font-size: 0.8rem;
+    }
+}
+
+/* --- F. Cửa sổ ngang thấp (điện thoại xoay ngang, cửa sổ bị kéo thấp) --- */
+@media (max-height: 500px) and (orientation: landscape) {
+    :root {
+        --header-height: 64px;
+    }
+
+    .hero-section {
+        padding-top: calc(var(--header-height) + 24px);
+        padding-bottom: 40px;
+    }
+
+    .section {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+}
+
+/* --- G. Màn hình rất rộng (>= 1600px): chữ to hơn một chút cho dễ đọc --- */
+@media (min-width: 1600px) {
+    html {
+        font-size: 17px;
+    }
+}
+
+/* --- H. Cửa sổ cực hẹp (<= 340px): tay cầm tự xuống hàng, không bị tràn --- */
+@media (max-width: 340px) {
+    .controller-body {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 12px;
+    }
+
+    .middle-buttons {
+        gap: 10px;
+    }
+
+    .brand-text {
+        font-size: 0.8rem;
+    }
+}
+
+html { -webkit-text-size-adjust: 100%; }
+.section-title  { font-size: clamp(1.6rem, 5vw, 2.2rem); }
+.download-title { font-size: clamp(1.6rem, 5vw, 2.3rem); }
+
+@media (max-width: 768px) {
+    .arch-diagram    { padding: 20px; }
+    .download-box    { padding: 32px 20px; }
+    .timeline-content{ padding: 20px; }
+    .toast { left: 16px; right: 16px; bottom: 16px; text-align: center; }
+}
+@media (max-width: 400px) {
+    .header-container { padding: 0 14px; }
+    .logo-img  { width: 36px; height: 36px; }
+    .logo-text { font-size: 0.95rem; }
+}
+@media (max-width: 340px) {
+    .logo-text { display: none; }
+}
+
+/* Không cho chữ trong menu xuống dòng, thu gọn khoảng cách */
+.nav-link { white-space: nowrap; }
+.nav-menu { gap: 6px; }
+.nav-link { padding: 8px 9px; font-size: 0.88rem; }
+
+/* Cho header rộng hơn khung nội dung để đủ chỗ cho 10 mục */
+.header-container { max-width: 1480px; }
+
+/* Menu dài hơn thì gom thành nút 3 gạch sớm hơn */
+@media (max-width: 1360px) {
+    .main-header .mobile-toggle { display: block; }
+    .main-header .nav-menu {
+        position: absolute; top: var(--header-height); left: 0; width: 100%;
+        max-height: calc(100vh - var(--header-height)); overflow-y: auto;
+        background: rgba(11, 15, 25, 0.98);
+        flex-direction: column; align-items: flex-start;
+        padding: 20px 24px; gap: 14px;
+        border-bottom: 1px solid var(--border-color);
+        display: none;
+    }
+    .main-header .nav-menu.open { display: flex; }
+    .main-header .nav-menu .nav-link { width: 100%; padding: 10px 14px; font-size: 0.95rem; }
+    .main-header .nav-menu .nav-btn-download { text-align: center; justify-content: center; }
+}
+
+/* ===== BẢNG PHÍM BẤM (gọn) ===== */
+.sub-badge { font-family: var(--font-sans); font-weight: 800; letter-spacing: .12em; } /* sửa vỡ dấu tiếng Việt */
+
+.controls-table th, .controls-table td { padding: 12px 16px; vertical-align: middle; }
+.controls-table th { font-size: .75rem; }
+.controls-table td:nth-child(2) { color: var(--text-secondary); }
+
+/* Nhãn nút cùng chiều rộng, thẳng cột */
+.key-badge { min-width: 120px; text-align: center; padding: 6px 10px; }
+.key-badge.blue { font-family: var(--font-sans); font-weight: 800; font-size: .72rem; letter-spacing: .08em; }
+
+/* Phím cùng kích thước, canh giữa */
+.controls-table kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 30px; padding: 0 9px; }
+
+/* Mũi tên to rõ hơn */
+.controls-table tbody tr:nth-child(-n+4) td:nth-child(4) kbd { font-family: var(--font-sans); font-size: 1rem; font-weight: 700; }
+
+/* Vạch chia nhóm: D-pad | A/B | Select/Start | Hệ thống */
+.controls-table tbody tr:nth-child(4) td,
+.controls-table tbody tr:nth-child(6) td,
+.controls-table tbody tr:nth-child(8) td { border-bottom-color: rgba(255,255,255,.14); }
+.controls-table tbody tr:last-child td { border-bottom: none; }
