@@ -1864,3 +1864,15 @@ html { -webkit-text-size-adjust: 100%; }
 .controls-table tbody tr:nth-child(6) td,
 .controls-table tbody tr:nth-child(8) td { border-bottom-color: rgba(255,255,255,.14); }
 .controls-table tbody tr:last-child td { border-bottom: none; }
+
+/* Nhãn có tiếng Việt: dùng font thường để không bị lẫn 2 font */
+.sub-badge, .download-badge, .timeline-date, .screen-title, .screen-text-main,
+.key-badge.blue, .admin-badge, .bus-label {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: .1em;
+}
+.sub-badge, .download-badge, .timeline-date { font-size: .8rem; }
+.screen-title { font-size: .72rem; }
+.screen-text-main { font-size: 1.05rem; }
+.bus-label { font-size: .8rem; }
