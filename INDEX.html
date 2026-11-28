@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SJ-NES - Dự án trình giả lập Nintendo Entertainment System (NES/Famicom) trên PC viết bằng C++, Qt6 và SDL2 bởi Nguyễn Chiến.">
+    <meta name="description" content="SJ-NES - SJNES là trình giả lập NES/Famicom cho Windows, viết bằng C++ và Qt, hỗ trợ ROM NES, NSF, FDS, tay cầm và công cụ phân tích âm thanh.">
     <meta name="keywords" content="SJNES, NES Emulator, Giả lập NES, C++, Qt6, SDL2, MOS 6502, PPU, APU">
-    <meta name="author" content="Nguyễn Chiến">
-    <title>SJ-NES | Trình Giả Lập NES / Famicom Cực Đỉnh</title>
+    <meta name="author" content="Nguyễn Quyết Chiến">
+    <title>SJNES | Trình giả lập NES/Famicom và trình phát NSF</title>
     
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="IMAGES/SJNES.ico">
@@ -43,6 +43,7 @@
             <nav class="nav-menu" id="navMenu">
                 <a href="#hero" class="nav-link active"><i class="fa-solid fa-house"></i> Trang chủ</a>
                 <a href="#about" class="nav-link"><i class="fa-solid fa-info-circle"></i> Giới thiệu</a>
+                <a href="BLOG.html" class="nav-link"><i class="fa-solid fa-pen-to-square"></i> Blog</a>
                 <a href="#features" class="nav-link"><i class="fa-solid fa-microchip"></i> Tính năng</a>
                 <a href="#controller-demo" class="nav-link"><i class="fa-solid fa-gamepad"></i> Tay cầm Demo</a>
                 <a href="#architecture" class="nav-link"><i class="fa-solid fa-sitemap"></i> Kiến trúc</a>
@@ -96,7 +97,7 @@
                     <a href="#download" class="btn btn-primary" id="heroDownloadBtn">
                         <i class="fa-solid fa-download"></i> Tải SJ-NES Ngay
                     </a>
-                    <a href="https://github.com/HardcoreCompiler-06/SJNES" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                    <a href="https://github.com/newbie1412-mmb/SJNES" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
                         <i class="fa-brands fa-github"></i> Mã Nguồn GitHub
                     </a>
                     <a href="#controller-demo" class="btn btn-retro">
@@ -130,42 +131,25 @@
         <section id="about" class="section about-section">
             <div class="container">
                 <div class="section-header">
-                    <div class="sub-badge">About Project</div>
-                    <h2 class="section-title">Hành Trình Chế Tác Giả Lập SJ-NES</h2>
-                    <p class="section-desc">Từ những dòng mã nguồn sơ khai đến một cỗ máy 8-bit hoàn chỉnh trên máy tính hiện đại.</p>
+                    <div class="sub-badge">VỀ SJNES</div>
+                    <h2 class="section-title">Một dự án giả lập NES đang được phát triển</h2>
+                    <p class="section-desc">SJNES kết hợp mô phỏng phần cứng, phát nhạc NSF và bộ công cụ quan sát hoạt động của NES trong một ứng dụng Qt.</p>
                 </div>
-
                 <div class="about-grid">
                     <div class="about-card glass-panel">
                         <div class="about-icon"><i class="fa-solid fa-user-astronaut"></i></div>
-                        <h3>Nhà Phát Triển</h3>
-                        <p>
-                            Dự án độc lập được thực hiện bởi <strong>Nguyễn Chiến</strong> (HardcoreCompiler-06).
-                            Khởi nguồn từ niềm đam mê các tựa game retro bất hủ (Mario, Contra, Castlevania...) và mong muốn
-                            thấu hiểu tận gốc cách một cỗ máy chơi game thập niên 80 vận hành ở tầng vi mạch.
-                        </p>
+                        <h3>Nhà phát triển</h3>
+                        <p>Dự án cá nhân của <strong>Nguyễn Quyết Chiến</strong>, được xây dựng và mở rộng qua nhiều phiên bản. Mã nguồn và thông tin dự án được đăng trên GitHub.</p>
                     </div>
-
                     <div class="about-card glass-panel">
-                        <div class="about-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-                        <h3>Mục Tiêu & Ý Nghĩa</h3>
-                        <p>
-                            Dự án ra đời nhằm mục đích <strong>học tập, nghiên cứu và làm báo cáo kỹ thuật</strong>.
-                            nâng cao trình độ và viết được hành vi phần cứng bằng logic code, custom phần cứng riêng theo ý của mình,
-                            code mô phỏng chu kỳ CPU, PPU, APU, Mapper với độ chính xác cao nhất có thể , cùng vơí nhiều chức năng đi kèm
-                            như: ép xung, xóa giới hạn sprite, bật tắt các kênh âm thanh cho APU cũng như các expansion audio.
-                        </p>
+                        <div class="about-icon"><i class="fa-solid fa-microchip"></i></div>
+                        <h3>Mô phỏng và thử nghiệm</h3>
+                        <p>SJNES mô phỏng CPU Ricoh 2A03, PPU 2C02, APU và các mapper. Ứng dụng có tuỳ chọn ép xung, bỏ giới hạn 8 sprite và điều chỉnh âm thanh để thử nghiệm hành vi game.</p>
                     </div>
-
                     <div class="about-card glass-panel">
                         <div class="about-icon"><i class="fa-solid fa-laptop-code"></i></div>
-                        <h3>Công Nghệ Sử Dụng</h3>
-                        <p>
-                            Phát triển hoàn toàn bằng <strong>C++ hiện đại</strong> cho hiệu năng tối đa, kết hợp khung giao diện đồ họa
-                            <strong>Qt6</strong> trực quan, tinh gọn và thư viện <strong>SDL2</strong> trong việc hỗ trợ tay cầm như Dualshock 4 và Xbox
-                            ngoài ra trình giả lâp SJ-NES còn kèm theo trình phát nhạc NSF và máy đo sóng Oscilloscope cho việc quan sát sóng của từng kênh
-                            âm thanh. 
-                        </p>
+                        <h3>Công nghệ và công cụ</h3>
+                        <p>Ứng dụng desktop viết bằng <strong>C++ và Qt</strong>, dùng <strong>SDL2</strong> cho tay cầm. Ngoài game NES, SJNES phát NSF và có EQ, oscilloscope, trình xem palette, sprite, mapper cùng ghi video.</p>
                     </div>
                 </div>
             </div>
@@ -175,77 +159,19 @@
         <section id="features" class="section features-section">
             <div class="container">
                 <div class="section-header">
-                    <div class="sub-badge">Features</div>
-                    <h2 class="section-title">Mọi Thứ Bạn Cần Để Tận Hưởng Game NES</h2>
-                    <p class="section-desc">Trang bị đầy đủ những công cụ thiết yếu từ chơi game đến gỡ lỗi âm thanh và bộ nhớ.</p>
+                    <div class="sub-badge">TÍNH NĂNG HIỆN CÓ</div>
+                    <h2 class="section-title">Chơi game, nghe nhạc và quan sát phần cứng NES</h2>
+                    <p class="section-desc">Các tính năng dưới đây được đối chiếu với mã nguồn SJNES hiện tại.</p>
                 </div>
-
                 <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon-box cpu-color">
-                            <i class="fa-solid fa-microchip"></i>
-                        </div>
-                        <h3>Mô Phỏng CPU 6502 Đầy Đủ</h3>
-                        <p>Giả lập lõi vi xử lý 8-bit Ricoh 2A03 (MOS 6502). Hỗ trợ đầy đủ tập lệnh opcodes, thanh ghi, chế độ đánh địa chỉ và xử lý ngắt NMI, IRQ.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon-box ppu-color">
-                            <i class="fa-solid fa-palette"></i>
-                        </div>
-                        <h3>Đồ Họa PPU Chân Thực</h3>
-                        <p>Mô phỏng bảng vẽ điểm ảnh PPU 2C02: kết xuất nền Nametable, cuộn màn hình mượt mà, quản lý 64 Sprites (OAM) và bảng màu chuẩn NES.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon-box apu-color">
-                            <i class="fa-solid fa-volume-high"></i>
-                        </div>
-                        <h3>Hệ Thống Âm Thanh APU 5 Kênh</h3>
-                        <p>Tái tạo giai điệu Chiptune huyền thoại với 2 kênh Pulse (Square), 1 kênh Triangle, 1 kênh Noise (tiếng ồn) và kênh lấy mẫu DMC.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon-box mapper-color">
-                            <i class="fa-solid fa-memory"></i>
-                        </div>
-                        <h3>Hỗ Trợ Mappers Phổ Biến</h3>
-                        <p>Giả lập SJ-NES hỗ trợ nhiều Mapper phổ biến như Mapper 0 (mario, tank,...), Mapper 2 (contra, legend of kage,..), đến những mapper phức tạp
-                            như: hệ sinh thái VRC của Konami(VRC1, 2, 6, 7), các Mapper mạnh của Nintendo như (MMC1, MMC2, MMC3, MMC5)
-                            , và các mapper mở rộng âm thanh như VRC6, VRC7, Namco163, S5B .</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon-box gui-color">
-                            <i class="fa-solid fa-desktop"></i>
-                        </div>
-                        <h3>Giao Diện Qt6 Hiện Đại</h3>
-                        <p>Thiết kế trực quan trên nền Qt6 Widgets: mở file ROM nhanh chóng, hỗ trợ tạm dừng, tiếp tục, reset máy và quản lý phím tắt mượt mà.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon-box tool-color">
-                            <i class="fa-solid fa-wave-square"></i>
-                        </div>
-                        <h3>Công Cụ Gỡ Lỗi Âm Thanh</h3>
-                        <p>Tích hợp tính năng soi dạng sóng (Oscilloscope), tùy chọn bật/tắt (mute/unmute) từng kênh APU để kiểm tra chất lượng âm thanh chuyên sâu.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon-box save-color">
-                            <i class="fa-solid fa-floppy-disk"></i>
-                        </div>
-                        <h3>Lưu Trạng Thái Game (Save State)</h3>
-                        <p>Tính năng lưu và nạp trạng thái game nhanh chóng (.sjs), giúp bạn không bao giờ bỏ lỡ khoảnh khắc gay cấn trong game.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon-box speed-color">
-                            <i class="fa-solid fa-forward-fast"></i>
-                        </div>
-                        <h3>Tua Nhanh & Ghi Log Debug</h3>
-                        <p>Hỗ trợ tính năng Fast-forward để vượt nhanh qua màn hình chờ cùng hệ thống ghi log chi tiết (sjnes_debug.txt) hỗ trợ việc phát triển.</p>
-                    </div>
+                    <div class="feature-card"><div class="feature-icon-box cpu-color"><i class="fa-solid fa-microchip"></i></div><h3>CPU và PPU</h3><p>Mô phỏng CPU Ricoh 2A03 và PPU 2C02, gồm xử lý hình ảnh nền, sprite, ngắt và đồng bộ chu kỳ.</p></div>
+                    <div class="feature-card"><div class="feature-icon-box apu-color"><i class="fa-solid fa-volume-high"></i></div><h3>Âm thanh NES và expansion</h3><p>APU 5 kênh cùng âm thanh mở rộng của VRC6, VRC7, FDS, MMC5, Namco 163 và Sunsoft 5B; có tuỳ chọn âm lượng, stereo và EQ.</p></div>
+                    <div class="feature-card"><div class="feature-icon-box mapper-color"><i class="fa-solid fa-memory"></i></div><h3>ROM, mapper và FDS</h3><p>Mở tệp .nes, .zip và .fds. Hỗ trợ nhiều mapper, gồm MMC1–MMC5, VRC, Namco 163 và FDS; dữ liệu đĩa FDS có thể được lưu cạnh tệp game.</p></div>
+                    <div class="feature-card"><div class="feature-icon-box gui-color"><i class="fa-solid fa-compact-disc"></i></div><h3>Trình phát nhạc NSF</h3><p>Mở tệp .nsf, phát các track và xử lý những chip âm thanh mở rộng được khai báo trong tệp.</p></div>
+                    <div class="feature-card"><div class="feature-icon-box tool-color"><i class="fa-solid fa-wave-square"></i></div><h3>Công cụ xem và phân tích</h3><p>Oscilloscope cho APU và chip mở rộng, EQ, cùng các cửa sổ xem palette, sprite, mapper và log.</p></div>
+                    <div class="feature-card"><div class="feature-icon-box speed-color"><i class="fa-solid fa-sliders"></i></div><h3>Tuỳ chỉnh khi chơi</h3><p>Tạm dừng, reset, tua nhanh khi giữ Tab, chọn tốc độ khung hình, ép xung và bật tuỳ chọn bỏ giới hạn 8 sprite.</p></div>
+                    <div class="feature-card"><div class="feature-icon-box save-color"><i class="fa-solid fa-floppy-disk"></i></div><h3>Lưu trạng thái</h3><p>Phím F1 lưu và F2 nạp một slot .sjs. Tệp trạng thái phải khớp mapper của ROM đang mở; mức lưu trạng thái phụ thuộc dữ liệu mapper được hỗ trợ.</p></div>
+                    <div class="feature-card"><div class="feature-icon-box gui-color"><i class="fa-solid fa-video"></i></div><h3>Ghi video</h3><p>Ghi hình gameplay bằng F7 hoặc ghi cửa sổ oscilloscope bằng F8; nhấn lại phím tương ứng để dừng.</p></div>
                 </div>
             </div>
         </section>
@@ -255,8 +181,8 @@
             <div class="container">
                 <div class="section-header">
                     <div class="sub-badge">Cùng nhau chơi nào</div>
-                    <h2 class="section-title">Tay cầm NES của bạn đã sẵn sàng</h2>
-                    <p class="section-desc">Bấm chuột vào các nút hoặc gõ phím trực tiếp trên bàn phím của bạn để kích hoạt âm thanh 8-bit Synth thực tế!</p>
+                    <h2 class="section-title">Demo tay cầm trên trình duyệt</h2>
+                    <p class="section-desc">Đây là mô phỏng tương tác trên trang web: bấm nút hoặc dùng bàn phím để xem phản hồi và nghe âm thanh minh hoạ. Demo không chạy ROM và không gửi phím vào ứng dụng SJNES.</p>
                 </div>
 
                 <div class="gamepad-showcase">
@@ -423,60 +349,16 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td><span class="key-badge">D-PAD UP</span></td>
-                                <td>Di chuyển Lên trên</td>
-                                <td><kbd>W</kbd></td>
-                                <td><kbd>↑</kbd></td>
-                            </tr>
-                            <tr>
-                                <td><span class="key-badge">D-PAD DOWN</span></td>
-                                <td>Di chuyển Xuống dưới / Ngồi</td>
-                                <td><kbd>S</kbd></td>
-                                <td><kbd>↓</kbd></td>
-                            </tr>
-                            <tr>
-                                <td><span class="key-badge">D-PAD LEFT</span></td>
-                                <td>Di chuyển sang Trái</td>
-                                <td><kbd>A</kbd></td>
-                                <td><kbd>←</kbd></td>
-                            </tr>
-                            <tr>
-                                <td><span class="key-badge">D-PAD RIGHT</span></td>
-                                <td>Di chuyển sang Phải</td>
-                                <td><kbd>D</kbd></td>
-                                <td><kbd>→</kbd></td>
-                            </tr>
-                            <tr>
-                                <td><span class="key-badge red">BUTTON B</span></td>
-                                <td>Bắn đạn / Chạy nhanh / Hành động phụ</td>
-                                <td><kbd>J</kbd></td>
-                                <td><kbd>5</kbd></td>
-                            </tr>
-                            <tr>
-                                <td><span class="key-badge red">BUTTON A</span></td>
-                                <td>Nhảy / Xác nhận / Hành động chính</td>
-                                <td><kbd>K</kbd></td>
-                                <td><kbd>6</kbd></td>
-                            </tr>
-                            <tr>
-                                <td><span class="key-badge gray">SELECT</span></td>
-                                <td>Lựa chọn chế độ / Đổi vũ khí</td>
-                                <td><kbd>U</kbd></td>
-                                <td><kbd>7</kbd></td>
-                            </tr>
-                            <tr>
-                                <td><span class="key-badge gray">START</span></td>
-                                <td>Bắt đầu game / Tạm dừng (Pause)</td>
-                                <td><kbd>Enter</kbd></td>
-                                <td><kbd>9</kbd></td>
-                            </tr>
-                            <tr>
-                                <td><span class="key-badge blue">HỆ THỐNG</span></td>
-                                <td>Lưu / Nạp State / Reset / Mute</td>
-                                <td><kbd>F5</kbd> (Save) / <kbd>F7</kbd> (Load)</td>
-                                <td><kbd>Ctrl+R</kbd> (Reset)</td>
-                            </tr>
+                            <tr><td><span class="key-badge">PLAYER 1 D-PAD</span></td><td>Di chuyển</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>—</td></tr>
+                            <tr><td><span class="key-badge">PLAYER 1 A / B</span></td><td>Nút A / B</td><td><kbd>K</kbd> / <kbd>J</kbd></td><td>—</td></tr>
+                            <tr><td><span class="key-badge gray">PLAYER 1 SELECT / START</span></td><td>Select / Start</td><td><kbd>U</kbd> / <kbd>Enter</kbd></td><td>—</td></tr>
+                            <tr><td><span class="key-badge">PLAYER 2 D-PAD</span></td><td>Di chuyển</td><td>Phím mũi tên</td><td>—</td></tr>
+                            <tr><td><span class="key-badge red">PLAYER 2 A / B</span></td><td>Nút A / B</td><td>Numpad <kbd>6</kbd> / <kbd>5</kbd></td><td>—</td></tr>
+                            <tr><td><span class="key-badge gray">PLAYER 2 SELECT / START</span></td><td>Select / Start</td><td>Numpad <kbd>7</kbd> / <kbd>9</kbd></td><td>—</td></tr>
+                            <tr><td><span class="key-badge blue">TUA NHANH</span></td><td>Giữ để tua nhanh</td><td><kbd>Tab</kbd></td><td>—</td></tr>
+                            <tr><td><span class="key-badge blue">SAVE / LOAD STATE</span></td><td>Lưu / nạp slot 1</td><td><kbd>F1</kbd> / <kbd>F2</kbd></td><td>—</td></tr>
+                            <tr><td><span class="key-badge blue">PHÍM HỆ THỐNG</span></td><td>Mở ROM / tạm dừng / reset / toàn màn hình</td><td><kbd>Ctrl+O</kbd> / <kbd>Space</kbd> / <kbd>Ctrl+R</kbd> / <kbd>F11</kbd></td><td><kbd>F10</kbd> overlay, <kbd>F7</kbd> ghi game, <kbd>F8</kbd> ghi oscilloscope</td></tr>
+                            <tr><td><span class="key-badge blue">NSF</span></td><td>Track trước / tiếp theo (khi phát NSF)</td><td><kbd>F3</kbd> / <kbd>F4</kbd></td><td>—</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -487,54 +369,20 @@
         <section id="changelog" class="section changelog-section">
             <div class="container">
                 <div class="section-header">
-                    <div class="sub-badge">TIẾN ĐỘ PHÁT TRIỂN</div>
-                    <h2 class="section-title">Nhật Ký Cải Tiến & Kế Hoạch Tương Lai</h2>
-                    <p class="section-desc">Ghi lại từng bước tiến của dự án SJ-NES qua từng phiên bản.</p>
+                    <div class="sub-badge">TRẠNG THÁI DỰ ÁN</div>
+                    <h2 class="section-title">SJNES hiện tại</h2>
+                    <p class="section-desc">Tóm tắt tính năng đang có trong mã nguồn được đối chiếu.</p>
                 </div>
-
                 <div class="timeline">
-                    <!-- Current Status -->
-                    <div class="timeline-item current">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content glass-panel">
-                            <div class="timeline-date">Phiên bản Hiện tại (v2.5 Release)</div>
-                            <h3>đã gần như hoàn thiện ở mức 60% so với phần cứng thật</h3>
-                            <ul>
-                                <li>Hoàn thiện bộ mô phỏng CPU 6502 và nạp ROM định dạng iNES gần như đã khá sát phần cứng.</li>
-                                <li>Kết xuất đồ họa PPU với Background và Sprites hiển thị đã hoàn thiện và rất sát phần cứng.</li>
-                                <li>Phát âm thanh APU 5 kênh đã hoàn thiện và các âm thanh mở rộng.</li>
-                                <li>Giao diện Qt6 thân thiện, hỗ trợ lưu trạng thái (.sjs) và xem Oscilloscope</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Roadmap 1 -->
-                    <div class="timeline-item future">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content glass-panel">
-                            <div class="timeline-date">Kế hoạch Giai đoạn 2 (Sắp tới)</div>
-                            <h3>Mở Rộng Mappers & Tinh Chỉnh Timing</h3>
-                            <ul>
-                                <li>Bổ sung hỗ trợ nhiều mapper hơn và hỗ trợ đêm hệ thống Famicom Disk System.</li>
-                                <li>Tối ưu chu kỳ quét điểm ảnh PPU và IRQ CPU và Mapper để hạn chế lỗi hiển thị ở các game đồ họa phức tạp.</li>
-                                <li>Hỗ trợ thêm các bộ Debug chi tiết hơn cho nhà phát triển muốn đóng góp cho phần mềm.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Roadmap 2 -->
-                    <div class="timeline-item future">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content glass-panel">
-                            <div class="timeline-date">Kế hoạch Giai đoạn 3 (Tương lai)</div>
-                            <h3>Nâng Tầm Trải Nghiệm Hình Ảnh & WebAssembly</h3>
-                            <ul>
-                                <li>Tích hợp nhiều bộ lọc hơn (NTSC,CRT chuẩn, blur màu) và cải thiện các filter hiện tại.</li>
-                                <li>Tính năng tua lại thời gian (Rewind gameplay).</li>
-                                <li>Nghiên cứu và port phần mềm lên android.</li>
-                            </ul>
-                        </div>
-                    </div>
+                    <div class="timeline-item current"><div class="timeline-dot"></div><div class="timeline-content glass-panel">
+                        <div class="timeline-date">Phiên bản ứng dụng: 2.6</div>
+                        <h3>Emulator desktop với bộ công cụ mở rộng</h3>
+                        <ul>
+                            <li>Mở game NES/FDS và tệp nhạc NSF; hỗ trợ nạp tệp .zip chứa ROM NES.</li>
+                            <li>Có nhiều mapper, âm thanh mở rộng, tay cầm SDL2, tuỳ chỉnh video và âm thanh.</li>
+                            <li>Có công cụ oscilloscope, EQ, xem palette/sprite/mapper, lưu trạng thái và ghi video.</li>
+                        </ul>
+                    </div></div>
                 </div>
             </div>
         </section>
@@ -546,16 +394,16 @@
                     <div class="download-badge">TẢI VỀ MIỄN PHÍ</div>
                     <h2 class="download-title">Sẵn Sàng Trải Nghiệm SJ-NES?</h2>
                     <p class="download-desc">
-                        Tải phiên bản đã được đóng gói sẵn cho Windows hoặc tải toàn bộ mã nguồn C++ trên GitHub để tự biên dịch và nghiên cứu.
+                        Tải bản Windows từ GitHub Releases hoặc xem mã nguồn và hướng dẫn xây dựng dự án SJNES.
                     </p>
 
                     <div class="download-options">
                         <div class="download-card highlight">
                             <div class="card-icon"><i class="fa-brands fa-windows"></i></div>
                             <h3>Bản Cài Đặt Cho Windows</h3>
-                            <p class="card-ver">Phiên bản: <strong>SJ-NES v1.0 (x64)</strong></p>
+                            <p class="card-ver">Phiên bản: <strong>SJNES v2.6 (x64)</strong></p>
                             <p class="card-desc">Bao gồm tệp <code>SJ-NES.exe</code>, thư viện Qt6 và SDL2 đi kèm. Tải về và giải nén là chơi được ngay.</p>
-                            <a href="https://github.com/HardcoreCompiler-06/SJNES/releases" id="downloadLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+                            <a href="https://github.com/NGChien-06/SJNES" id="downloadLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
                                 <i class="fa-solid fa-download"></i> Tải Bản Release (ZIP)
                             </a>
                             <small class="note-text"><i class="fa-solid fa-shield-halved"></i> Miễn phí 100%, không quảng cáo, mã nguồn mở</small>
@@ -564,13 +412,13 @@
                         <div class="download-card">
                             <div class="card-icon"><i class="fa-brands fa-github"></i></div>
                             <h3>Kho Lưu Trữ Mã Nguồn</h3>
-                            <p class="card-ver">Repository: <strong>HardcoreCompiler-06 / SJNES</strong></p>
-                            <p class="card-desc">Toàn bộ mã nguồn C++ và dự án Qt Creator. Bạn có thể clone về máy để nghiên cứu hoặc đóng góp cải tiến.</p>
-                            <a href="https://github.com/HardcoreCompiler-06/SJNES" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">
+                            <p class="card-ver">Repository: <strong>newbie1412-mmb / SJNES</strong></p>
+                            <p class="card-desc">Mã nguồn C++ và dự án Qt của SJNES. Bạn có thể clone về máy để nghiên cứu hoặc đóng góp cải tiến.</p>
+                            <a href="https://github.com/newbie1412-mmb/SJNES" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">
                                 <i class="fa-brands fa-github"></i> Xem Trên GitHub
                             </a>
                             <div class="clone-box">
-                                <code>git clone https://github.com/HardcoreCompiler-06/SJNES.git</code>
+                                <code>git clone https://github.com/newbie1412-mmb/SJNES.git</code>
                                 <button id="copyCloneBtn" title="Sao chép lệnh git clone"><i class="fa-regular fa-copy"></i></button>
                             </div>
                         </div>
@@ -602,7 +450,7 @@
                 <p class="footer-bio">
                     Dự án giả lập Nintendo Entertainment System cá nhân phục vụ học tập, khám phá kiến trúc máy tính và làm báo cáo kỹ thuật.
                 </p>
-                <p class="footer-author">Tác giả & Thiết kế: <strong>Nguyễn Chiến</strong> (Chiến)</p>
+                <p class="footer-author">Tác giả & Thiết kế: <strong>Nguyễn Quyết Chiến</strong> (Chiến)</p>
             </div>
 
             <div class="footer-links">
@@ -610,6 +458,7 @@
                 <ul>
                     <li><a href="#hero">Trang chủ</a></li>
                     <li><a href="#about">Giới thiệu</a></li>
+                    <li><a href="BLOG.html">Blog</a></li>
                     <li><a href="#features">Tính năng</a></li>
                     <li><a href="#architecture">Kiến trúc</a></li>
                     <li><a href="#changelog">Nhật ký cải tiến</a></li>
@@ -621,7 +470,7 @@
             <div class="footer-right">
                 <h4>Liên Kết & Mã Nguồn</h4>
                 <div class="footer-socials">
-                    <a href="https://github.com/HardcoreCompiler-06/SJNES" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub Repository">
+                    <a href="https://github.com/newbie1412-mmb/SJNES" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub Repository">
                         <i class="fa-brands fa-github"></i> GitHub
                     </a>
                 </div>
@@ -632,7 +481,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© 2026 <strong>SJ-NES</strong> - Phát triển bởi <strong>Nguyễn Chiến</strong>. Mã nguồn mở vì mục đích học tập.</p>
+            <p>© 2026 <strong>SJ-NES</strong> - Phát triển bởi <strong>Nguyễn Quyết Chiến</strong>. Mã nguồn mở vì mục đích học tập.</p>
         </div>
     </footer>
 
