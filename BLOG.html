@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blog SJNES: bài viết về giả lập NES, NSF, FDS và các công cụ âm thanh của dự án.">
+    <meta name="author" content="Nguyễn Quyết Chiến">
+    <title>Blog | SJNES</title>
+    <link rel="icon" type="image/x-icon" href="IMAGES/SJNES.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="CSS/giaodien.css">
+    <link rel="stylesheet" href="CSS/blog.css">
+</head>
+<body>
+    <a class="blog-skip-link" href="#blog-main">Bỏ qua điều hướng</a>
+    <header class="main-header">
+        <div class="header-container">
+            <a href="INDEX.html#hero" class="logo" aria-label="SJNES - về trang chủ">
+                <img src="IMAGES/SJNES.ico" alt="" class="logo-img">
+                <span class="logo-text">SJ<span class="logo-accent">-NES</span></span>
+            </a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="navMenu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            <nav class="nav-menu" id="navMenu" aria-label="Điều hướng chính">
+                <a href="INDEX.html#hero" class="nav-link"><i class="fa-solid fa-house"></i> Trang chủ</a>
+                <a href="INDEX.html#about" class="nav-link"><i class="fa-solid fa-circle-info"></i> Giới thiệu</a>
+                <a href="INDEX.html#features" class="nav-link"><i class="fa-solid fa-microchip"></i> Tính năng</a>
+                <a href="BLOG.html" class="nav-link active" aria-current="page"><i class="fa-solid fa-pen-to-square"></i> Blog</a>
+                <a href="INDEX.html#download" class="nav-link nav-btn-download"><i class="fa-solid fa-download"></i> Tải về</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="blog-main">
+        <section class="blog-hero">
+            <div class="container blog-hero-inner">
+                <span class="blog-eyebrow"><span class="badge-dot"></span> GÓC CHIA SẺ SJNES</span>
+                <h1>Blog <span>SJNES</span></h1>
+                <p>Bài viết về quá trình phát triển, mô phỏng phần cứng NES và những công cụ có trong SJNES.</p>
+                <a href="#bai-viet" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> Đọc bài viết</a>
+            </div>
+        </section>
+
+        <section class="section blog-list-section" id="bai-viet">
+            <div class="container">
+                <div class="section-header">
+                    <div class="sub-badge">BÀI VIẾT</div>
+                    <h2 class="section-title">Từ cỗ máy 8-bit đến công cụ giả lập</h2>
+                    <p class="section-desc">Tìm hiểu các thành phần và tính năng đang có trong SJNES.</p>
+                </div>
+                <div class="blog-grid">
+                    <a class="blog-card glass-panel" href="BLOG/sjnes-26.html">
+                        <span class="blog-card-icon"><i class="fa-solid fa-gamepad"></i></span>
+                        <span class="blog-category">DỰ ÁN</span>
+                        <h3>SJNES 2.6 có gì?</h3>
+                        <p>Tổng quan về emulator desktop, các định dạng được hỗ trợ và bộ công cụ đi kèm.</p>
+                        <span class="blog-read-more">Đọc bài <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                    <a class="blog-card glass-panel" href="BLOG/nhac-nsf.html">
+                        <span class="blog-card-icon purple"><i class="fa-solid fa-music"></i></span>
+                        <span class="blog-category">ÂM THANH</span>
+                        <h3>Nghe nhạc NSF bằng SJNES</h3>
+                        <p>NSF lưu nhạc game NES dưới dạng dữ liệu có thể phát bằng phần mềm tương thích.</p>
+                        <span class="blog-read-more">Đọc bài <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                    <a class="blog-card glass-panel" href="BLOG/quan-sat-am-thanh.html">
+                        <span class="blog-card-icon green"><i class="fa-solid fa-wave-square"></i></span>
+                        <span class="blog-category">CÔNG CỤ</span>
+                        <h3>Quan sát âm thanh NES</h3>
+                        <p>EQ và oscilloscope giúp theo dõi các kênh âm thanh trong lúc chạy game hoặc phát nhạc.</p>
+                        <span class="blog-read-more">Đọc bài <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                    <a class="blog-card glass-panel" href="BLOG/fds.html">
+                        <span class="blog-card-icon red"><i class="fa-solid fa-compact-disc"></i></span>
+                        <span class="blog-category">PHẦN CỨNG</span>
+                        <h3>Famicom Disk System (FDS)</h3>
+                        <p>FDS dùng đĩa mềm và BIOS riêng; SJNES có hỗ trợ nạp game FDS và lưu thay đổi của đĩa.</p>
+                        <span class="blog-read-more">Đọc bài <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                </div>
+                <aside class="blog-author-cta glass-panel">
+                    <div><strong>Muốn tự viết bài mới?</strong><span>Tải mẫu bài viết và làm theo hướng dẫn thêm bài vào danh sách.</span></div>
+                    <a href="BLOG/HUONG-DAN.html" class="btn btn-secondary">Xem hướng dẫn <i class="fa-solid fa-arrow-right"></i></a>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer blog-footer">
+        <div class="container blog-footer-inner">
+            <a href="INDEX.html#hero" class="logo"><img src="IMAGES/SJNES.ico" alt="" class="logo-img"><span class="logo-text">SJ<span class="logo-accent">-NES</span></span></a>
+            <p>Blog dự án SJNES · <a href="INDEX.html">Quay về trang chủ</a> · <a href="https://github.com/newbie1412-mmb/SJNES" target="_blank" rel="noopener noreferrer">Mã nguồn GitHub</a></p>
+        </div>
+    </footer>
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = navMenu.classList.toggle('open');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            mobileToggle.innerHTML = isOpen ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>' : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+        });
+        navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+            navMenu.classList.remove('open');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            mobileToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+        }));
+    </script>
+</body>
+</html>
