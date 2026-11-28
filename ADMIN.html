@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trang quản trị SJ-NES - Khu vực dành riêng cho quản trị viên.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>SJ-NES | Trang Quản Trị</title>
+
+    <link rel="icon" type="image/x-icon" href="IMAGES/SJNES.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="CSS/giaodien.css">
+    <link rel="stylesheet" href="CSS/dangnhap.css">
+</head>
+<body class="admin-body">
+    <!-- Đăng nhập quản trị -->
+    <div id="adminLoginView" class="admin-login-view">
+        <div class="admin-login-glow"></div>
+        <div class="admin-login-card glass-panel">
+            <div class="admin-login-brand"><i class="fa-solid fa-user-shield"></i></div>
+            <span class="admin-badge">SJ-NES ADMIN PANEL</span>
+            <h1>Đăng nhập quản trị</h1>
+            <p>Khu vực dành riêng cho người quản trị hệ thống SJ-NES.</p>
+
+            <div id="adminLoginNotice" class="auth-error hidden"></div>
+
+            <form id="adminLoginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="adminLoginUsername">Tên đăng nhập admin</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <input id="adminLoginUsername" name="username" type="text" placeholder="Nhập tài khoản quản trị" autocomplete="username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="adminLoginPassword">Mật khẩu</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <input id="adminLoginPassword" name="password" type="password" placeholder="Nhập mật khẩu quản trị" autocomplete="current-password" required>
+                    </div>
+                </div>
+                <p id="adminLoginError" class="auth-error hidden"></p>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập quản trị
+                </button>
+            </form>
+
+            <button id="adminSwitchAccountBtn" class="admin-switch-account hidden">
+                <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất tài khoản người dùng
+            </button>
+
+            <p class="auth-hint">Tài khoản admin mặc định (nếu chưa đổi): <b>admin</b> / <b>admin123</b></p>
+            <p class="admin-demo-note">Đây là hệ thống đăng nhập demo phía client (localStorage), phục vụ mục đích học tập và báo cáo.</p>
+            <a href="INDEX.html" class="auth-back-link">
+                <i class="fa-solid fa-arrow-left"></i> Về trang chủ
+            </a>
+        </div>
+    </div>
+
+    <!-- Bảng điều khiển quản trị -->
+    <div id="adminDashboard" class="admin-dashboard hidden">
+        <aside class="admin-sidebar">
+            <a href="INDEX.html" class="logo">
+                <img src="IMAGES/SJNES.ico" alt="SJNES Logo" class="logo-img">
+                <span class="logo-text">SJ<span class="logo-accent">-NES</span></span>
+            </a>
+
+            <nav class="admin-nav">
+                <button class="admin-nav-btn active" data-admin-tab="overview">
+                    <i class="fa-solid fa-chart-pie"></i> Tổng quan
+                </button>
+                <button class="admin-nav-btn" data-admin-tab="users">
+                    <i class="fa-solid fa-users"></i> Quản lý người dùng
+                </button>
+                <button class="admin-nav-btn" data-admin-tab="security">
+                    <i class="fa-solid fa-shield-halved"></i> Bảo mật
+                </button>
+                <button class="admin-nav-btn" data-admin-tab="logs">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Nhật ký hoạt động
+                </button>
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <div class="admin-sidebar-user">
+                    <span class="user-avatar" id="adminSessionAvatar"><i class="fa-solid fa-user-shield"></i></span>
+                    <div>
+                        <strong id="adminSessionName">Quản trị viên</strong>
+                        <small>Quản trị viên</small>
+                    </div>
+                </div>
+                <button id="adminLogoutBtn" class="admin-logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+                </button>
+            </div>
+        </aside>
+
+        <div class="admin-content">
+            <header class="admin-topbar">
+                <h1 id="adminPageTitle">Tổng quan</h1>
+                <div class="admin-topbar-actions">
+                    <a href="INDEX.html" class="admin-top-link">
+                        <i class="fa-solid fa-globe"></i> Xem trang chủ
+                    </a>
+                </div>
+            </header>
+
+            <main class="admin-main">
+                <!-- Tổng quan -->
+                <section class="admin-panel" data-admin-panel="overview">
+                    <div class="stats-grid">
+                        <div class="admin-stat-card">
+                            <div class="admin-stat-icon blue"><i class="fa-solid fa-users"></i></div>
+                            <div>
+                                <strong id="statTotalUsers">0</strong>
+                                <span>Tổng người dùng</span>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <div class="admin-stat-icon green"><i class="fa-solid fa-user-check"></i></div>
+                            <div>
+                                <strong id="statActiveUsers">0</strong>
+                                <span>Đang hoạt động</span>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <div class="admin-stat-icon red"><i class="fa-solid fa-user-lock"></i></div>
+                            <div>
+                                <strong id="statLockedUsers">0</strong>
+                                <span>Tài khoản bị khóa</span>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <div class="admin-stat-icon purple"><i class="fa-solid fa-user-shield"></i></div>
+                            <div>
+                                <strong id="statAdminUsers">0</strong>
+                                <span>Quản trị viên</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="admin-panel-head">
+                            <div>
+                                <h2>Hoạt động gần đây</h2>
+                                <p>5 hoạt động mới nhất trên hệ thống.</p>
+                            </div>
+                        </div>
+                        <div id="recentActivityList" class="log-list"></div>
+                    </div>
+                </section>
+
+                <!-- Quản lý người dùng -->
+                <section class="admin-panel hidden" data-admin-panel="users">
+                    <div class="admin-card">
+                        <div class="admin-panel-head">
+                            <div>
+                                <h2>Danh sách người dùng</h2>
+                                <p>Khóa, mở khóa hoặc xóa tài khoản người dùng.</p>
+                            </div>
+                        </div>
+
+                        <div class="admin-table-toolbar">
+                            <div class="admin-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input id="userSearch" type="search" placeholder="Tìm theo tên hoặc tài khoản...">
+                            </div>
+                            <button id="refreshUsersBtn" class="admin-btn">
+                                <i class="fa-solid fa-rotate"></i> Làm mới
+                            </button>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="user-table">
+                                <thead>
+                                    <tr>
+                                        <th>Người dùng</th>
+                                        <th>Vai trò</th>
+                                        <th>Trạng thái</th>
+                                        <th>Ngày tạo</th>
+                                        <th>Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody"></tbody>
+                            </table>
+                        </div>
+                        <p id="usersEmpty" class="empty-text hidden">Không tìm thấy người dùng phù hợp.</p>
+                    </div>
+                </section>
+
+                <!-- Bảo mật -->
+                <section class="admin-panel hidden" data-admin-panel="security">
+                    <div class="admin-card password-card">
+                        <h3>Đổi mật khẩu quản trị</h3>
+                        <p class="card-sub">Cập nhật mật khẩu cho tài khoản quản trị đang đăng nhập.</p>
+
+                        <form id="changePasswordForm" class="auth-form">
+                            <div class="form-group">
+                                <label for="currentPassword">Mật khẩu hiện tại</label>
+                                <div class="input-wrap">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <input id="currentPassword" type="password" placeholder="Nhập mật khẩu hiện tại" autocomplete="current-password" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">Mật khẩu mới</label>
+                                <div class="input-wrap">
+                                    <i class="fa-solid fa-key"></i>
+                                    <input id="newPassword" type="password" placeholder="Ít nhất 6 ký tự" autocomplete="new-password" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmNewPassword">Xác nhận mật khẩu mới</label>
+                                <div class="input-wrap">
+                                    <i class="fa-solid fa-key"></i>
+                                    <input id="confirmNewPassword" type="password" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password" required>
+                                </div>
+                            </div>
+                            <p id="passwordError" class="auth-error hidden"></p>
+                            <p id="passwordSuccess" class="auth-success hidden"></p>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-solid fa-floppy-disk"></i> Lưu mật khẩu mới
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Nhật ký -->
+                <section class="admin-panel hidden" data-admin-panel="logs">
+                    <div class="admin-card">
+                        <div class="admin-panel-head">
+                            <div>
+                                <h2>Nhật ký hoạt động</h2>
+                                <p>Lịch sử đăng nhập và thao tác quản trị (tối đa 100 mục gần nhất).</p>
+                            </div>
+                            <button id="refreshLogsBtn" class="admin-btn">
+                                <i class="fa-solid fa-rotate"></i> Làm mới
+                            </button>
+                        </div>
+                        <div id="activityList" class="log-list"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="toastNotification" class="toast"></div>
+
+    <script src="JS/auth.js"></script>
+    <script src="JS/quanri.js"></script>
+</body>
+</html>

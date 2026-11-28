@@ -1,13 +1,11 @@
 /* ==========================================================================
    SJ-NES EMULATOR - JAVASCRIPT LOGIC (lenh.js)
-   Developed for Nguyễn Chiến (HardcoreCompiler-06)
    Features:
    - 8-Bit Web Audio Chiptune Synthesizer (Pulse/Square/Triangle waves)
    - Interactive Gamepad Event Listeners (Keyboard + Mouse/Touch)
    - Virtual CRT Display & Audio Equalizer Animation
    - CRT Scanline Screen Toggle (with localStorage persistence)
    - Mobile Navigation Menu Toggle & Smooth Active Section Spy
-   - Clipboard Copy for Git Clone & Toast Notifications
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -199,7 +197,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const activeKeys = new Set();
 
+    function isTypingTarget(target) {
+        if (!target) return false;
+        const tag = target.tagName;
+        return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
+    }
+
     window.addEventListener("keydown", (e) => {
+        // Không kích hoạt tay cầm ảo khi người dùng đang nhập vào form
+        if (isTypingTarget(e.target)) return;
+        if (document.body.classList.contains("auth-lock")) return;
+
         // Only react if key is mapped and not currently repeating
         const mappedBtn = keyMap[e.key];
         if (mappedBtn && !activeKeys.has(e.key)) {
@@ -226,6 +234,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     window.addEventListener("keyup", (e) => {
+        if (isTypingTarget(e.target)) return;
+        if (document.body.classList.contains("auth-lock")) return;
+
         const mappedBtn = keyMap[e.key];
         if (mappedBtn) {
             activeKeys.delete(e.key);
@@ -365,4 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
             toast.classList.remove("show");
         }, 3200);
     }
+
+    // Cho phép các module khác (đăng nhập) dùng chung thông báo toast
+    window.sjnesToast = showToast;
 });
