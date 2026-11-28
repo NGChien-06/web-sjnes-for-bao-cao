@@ -1876,3 +1876,32 @@ html { -webkit-text-size-adjust: 100%; }
 .screen-title { font-size: .72rem; }
 .screen-text-main { font-size: 1.05rem; }
 .bus-label { font-size: .8rem; }
+
+/* ===== KIẾN TRÚC: gọn, dàn ngang ===== */
+.arch-diagram { padding: 22px; gap: 14px; }
+.arch-col { gap: 12px; }
+.arch-block { padding: 16px 16px; }
+.arch-block h3 { font-size: 1rem; margin-bottom: 8px; }
+.arch-tag { margin-bottom: 8px; }
+.arch-block ul { gap: 5px; }
+.arch-block li { font-size: .82rem; line-height: 1.4; }
+.arch-bus { padding: 0; }
+.bus-label { font-size: .7rem; padding: 4px 12px; }
+
+/* Giữ 3 cột ngang đến 700px (ghi đè mốc 1024px cũ) */
+@media (max-width: 1024px) and (min-width: 701px) {
+    .arch-col { grid-template-columns: repeat(3, 1fr); }
+    .arch-block li { font-size: .78rem; }
+}
+
+/* Điện thoại: vẫn gọn, mỗi khối 1 hàng nhưng thấp hơn */
+@media (max-width: 700px) {
+    .arch-diagram { padding: 14px; }
+    .arch-block { padding: 14px; }
+}
+
+/* Chống từ mồ côi (1 chữ rớt xuống dòng một mình) */
+.section-header { max-width: 860px; }
+h1, h2, h3, .section-title, .download-title, .hero-title,
+.blog-hero h1, .blog-detail-card h1 { text-wrap: balance; }
+p, .section-desc, .hero-subtitle, .download-desc { text-wrap: pretty; }
