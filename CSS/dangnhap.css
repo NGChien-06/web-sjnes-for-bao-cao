@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SJ-NES - AUTH & ADMIN STYLES (dangnhap.css)
+   SJNES - AUTH & ADMIN STYLES (dangnhap.css)
    Dùng chung cho modal đăng nhập trang chủ và trang quản trị ADMIN.html
    ========================================================================== */
 
@@ -292,7 +292,6 @@ body.auth-lock {
     font-weight: 600;
 }
 
-.auth-admin-link,
 .auth-back-link {
     display: inline-flex;
     align-items: center;
@@ -304,7 +303,6 @@ body.auth-lock {
     color: var(--text-secondary);
 }
 
-.auth-admin-link:hover,
 .auth-back-link:hover {
     color: var(--accent-cyan);
 }

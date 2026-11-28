@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SJ-NES EMULATOR - OFFICIAL WEBSITE STYLESHEET (giaodien.css)
+   SJNES EMULATOR - OFFICIAL WEBSITE STYLESHEET (giaodien.css)
    ========================================================================== */
 
 /* --- CSS Variables & Theme Tokens --- */
@@ -1403,11 +1403,6 @@ kbd {
     margin: 16px 0;
     line-height: 1.6;
     max-width: 380px;
-}
-
-.footer-author {
-    font-size: 0.85rem;
-    color: var(--text-muted);
 }
 
 .footer-links h4, .footer-right h4 {

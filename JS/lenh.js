@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SJ-NES EMULATOR - JAVASCRIPT LOGIC (lenh.js)
+   SJNES EMULATOR - JAVASCRIPT LOGIC (lenh.js)
    Features:
    - 8-Bit Web Audio Chiptune Synthesizer (Pulse/Square/Triangle waves)
    - Interactive Gamepad Event Listeners (Keyboard + Mouse/Touch)
@@ -9,7 +9,7 @@
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-    console.log("SJ-NES Website Initialized successfully!");
+    console.log("SJNES Website Initialized successfully!");
 
     // ==========================================================================
     // 1. WEB AUDIO API - 8-BIT NES SOUND SYNTHESIZER
@@ -337,7 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const copyCloneBtn = document.getElementById("copyCloneBtn");
     if (copyCloneBtn) {
         copyCloneBtn.addEventListener("click", () => {
-            const command = "git clone https://github.com/HardcoreCompiler-06/SJNES.git";
+            const command = "git clone https://github.com/NGChien-06/SJNES.git";
             navigator.clipboard.writeText(command).then(() => {
                 copyCloneBtn.innerHTML = '<i class="fa-solid fa-check" style="color: #4ade80;"></i>';
                 showToast("Đã sao chép lệnh git clone vào bộ nhớ đệm!");
@@ -356,7 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const downloadLink = document.getElementById("downloadLink");
     if (downloadLink) {
         downloadLink.addEventListener("click", () => {
-            showToast("Đang mở trang bản phát hành SJ-NES trên GitHub...");
+            showToast("Đang mở trang bản phát hành SJNES trên GitHub...");
         });
     }
 

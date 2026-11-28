@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SJ-NES - TRANG CHỦ: ĐĂNG NHẬP / ĐĂNG KÝ NGƯỜI DÙNG (dangnhap.js)
+   SJNES - TRANG CHỦ: ĐĂNG NHẬP / ĐĂNG KÝ NGƯỜI DÙNG (dangnhap.js)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (openLoginBtn) openLoginBtn.classList.add("hidden");
             if (userMenu) userMenu.classList.remove("hidden");
             if (userMenuName) {
-                userMenuName.textContent = session.displayName || session.username;
+                userMenuName.textContent = session.username;
             }
             if (userMenu) {
                 userMenu.classList.toggle("is-admin", session.role === "admin");
@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
             event.preventDefault();
             const username = document.getElementById("loginUsername").value;
             const password = document.getElementById("loginPassword").value;
-            const result = SJAuth.login(username, password, { role: "user" });
+            const result = SJAuth.login(username, password);
 
             if (!result.ok) {
                 setError(loginError, result.message);
@@ -115,6 +115,14 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             loginForm.reset();
+
+            // Tài khoản quản trị: tự động chuyển sang trang quản trị
+            if (result.user.role === "admin") {
+                closeModal();
+                window.location.href = "ADMIN.html";
+                return;
+            }
+
             closeModal();
             renderAuthState();
             toast("Xin chào " + (result.user.displayName || result.user.username) + "! Đăng nhập thành công.");
