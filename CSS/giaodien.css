@@ -2008,159 +2008,35 @@ p, .section-desc, .hero-subtitle, .download-desc { text-wrap: pretty; }
     }
 }
 
-/* ===== BUS dọc: cắt ngang giữa CPU và PPU (chữ nằm ngang, dễ đọc) ===== */
-.arch-diagram {
-    position: relative;
+/* ===== KHỐI BUS: hàng riêng chạy suốt 3 cột, dưới CPU / PPU / APU ===== */
+.bus-block {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-bottom: 0;
+    border-top: 1px solid var(--border-color);
 }
 
-/* Chừa chỗ hai bên để thanh BUS không đè lên chữ */
-.cpu-block {
-    padding-right: 66px;
-    border-right-color: transparent;
+.bus-block .arch-tag { background: rgba(52, 211, 153, 0.2); color: #34d399; }
+
+.bus-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px 32px;
 }
 
-.ppu-block {
-    padding-left: 66px;
+.bus-group h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-color);
 }
 
-.arch-bus {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(100% / 3);
-    width: 120px;
-    transform: translateX(-50%);
-    order: 0;
-    z-index: 1;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    padding: 0;
-    border-top: 0;
-    background: none;
-    pointer-events: none;
-}
-
-/* Đường kẻ dọc phía trên và phía dưới nhãn */
-.arch-bus .bus-line {
-    flex: 1;
-    width: 3px;
-    height: auto;
-}
-
-.arch-bus .bus-line:first-child {
-    background: linear-gradient(180deg, transparent, var(--accent-cyan));
-}
-
-.arch-bus .bus-line:last-child {
-    background: linear-gradient(180deg, var(--accent-cyan), transparent);
-}
-
-/* Nhãn nằm ngang, 3 dòng ngắn, nền đặc để che đường kẻ phía sau */
-.arch-bus .bus-label {
-    padding: 10px 14px;
-    text-align: center;
-    line-height: 1.55;
-    font-size: 0.66rem;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    border-radius: 14px;
-    background: linear-gradient(rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.14)), #0c1220;
-}
-
-/* Màn hình hẹp: 3 khối xếp dọc, BUS thành thanh ngang nằm giữa CPU và PPU */
-@media (max-width: 860px) {
-    .cpu-block {
-        padding-right: 16px;
-    }
-
-    .ppu-block {
-        padding-left: 16px;
-    }
-
-    .arch-bus {
-        position: static;
-        width: auto;
-        transform: none;
-        flex-direction: row;
-        gap: 16px;
-        padding: 10px 16px;
-        border-bottom: 1px solid var(--border-color);
-        background: rgba(56, 189, 248, 0.04);
-    }
-
-    .arch-bus .bus-line:first-child,
-    .arch-bus .bus-line:last-child {
-        width: auto;
-        height: 3px;
-        background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
-    }
-
-    /* Thanh ngang: gộp 3 dòng ngắn lại thành 1 dòng */
-    .arch-bus .bus-label br {
-        display: none;
-    }
-
-    .arch-bus .bus-label {
-        padding: 4px 12px;
-        line-height: 1.4;
-        letter-spacing: 0.08em;
-        border-radius: 999px;
-    }
-}
-/* ===== Chữ BUS nằm ngang (ghi đè bản chữ dọc ở trên) ===== */
-.cpu-block {
-    padding-right: 66px;
-}
-
-.ppu-block {
-    padding-left: 66px;
-}
-
-.arch-bus {
-    width: 120px;
-    align-items: center;
-    gap: 0;
-    padding: 0;
-}
-
-.arch-bus .bus-label {
-    writing-mode: horizontal-tb;
-    max-height: none;
-    padding: 10px 14px;
-    line-height: 1.55;
-    font-size: 0.66rem;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    border-radius: 14px;
-    background: linear-gradient(rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.14)), #0c1220;
-}
-
-@media (max-width: 860px) {
-    .cpu-block {
-        padding-right: 16px;
-    }
-
-    .ppu-block {
-        padding-left: 16px;
-    }
-
-    .arch-bus {
-        width: auto;
-        gap: 16px;
-        padding: 10px 16px;
-    }
-
-    .arch-bus .bus-label {
-        white-space: normal;
-        padding: 4px 12px;
-        line-height: 1.4;
-        letter-spacing: 0.08em;
-        border-radius: 999px;
-    }
-
-    .arch-bus .bus-label br {
-        display: none;
-    }
+.bus-group h4 span {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 2px;
 }

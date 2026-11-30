@@ -6,18 +6,18 @@
     <meta name="description" content="SJNES - SJNES là trình giả lập NES/Famicom cho Windows, viết bằng C++ và Qt, hỗ trợ ROM NES, NSF, FDS, tay cầm và công cụ phân tích âm thanh.">
     <meta name="keywords" content="SJNES, NES Emulator, Giả lập NES, C++, Qt6, SDL2, MOS 6502, PPU, APU">
     <title>SJNES | Trình giả lập NES/Famicom và trình phát NSF</title>
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="IMAGES/SJNES.ico">
-    
+
     <!-- Google Fonts: Press Start 2P cho phong cách Retro và Inter cho nội dung hiện đại -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
-    
+
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="CSS/giaodien.css">
     <link rel="stylesheet" href="CSS/dangnhap.css">
@@ -294,12 +294,6 @@
                         </div>
                     </div>
 
-                    <div class="arch-bus">
-                        <div class="bus-line"></div>
-                        <div class="bus-label">BUS HỆ THỐNG <br>16-BIT <br>($0000 - $FFFF)</div>
-                        <div class="bus-line"></div>
-                    </div>
-
                     <div class="arch-col">
                         <div class="arch-block ppu-block">
                             <div class="arch-tag">XỬ LÝ ĐỒ HỌA</div>
@@ -324,6 +318,38 @@
                                 <li><strong>Noise:</strong> Bộ sinh tiếng ồn giả ngẫu nhiên (LFSR)</li>
                                 <li><strong>DMC:</strong> Bộ giải mã mẫu Delta Modulation 1-bit</li>
                             </ul>
+                        </div>
+                    </div>
+
+                    <div class="arch-col">
+                        <div class="arch-block bus-block">
+                            <div class="arch-tag">ĐƯỜNG TRUYỀN DỮ LIỆU</div>
+                            <h3>Bus Hệ Thống</h3>
+                            <div class="bus-groups">
+                                <div class="bus-group">
+                                    <h4>Bus CPU <span>địa chỉ 16-bit · dữ liệu 8-bit</span></h4>
+                                    <ul>
+                                        <li><strong>$0000-$07FF:</strong> RAM trong 2KB (mirror đến $1FFF)</li>
+                                        <li><strong>$2000-$2007:</strong> Thanh ghi PPU (mirror đến $3FFF)</li>
+                                        <li><strong>$4000-$4013, $4015:</strong> Thanh ghi APU</li>
+                                        <li><strong>$4014:</strong> OAM DMA (chép 256 byte sang PPU)</li>
+                                        <li><strong>$4016-$4017:</strong> Cổng tay cầm</li>
+                                        <li><strong>$6000-$7FFF:</strong> PRG-RAM trên băng (RAM lưu game)</li>
+                                        <li><strong>$8000-$FFFF:</strong> PRG-ROM trên băng (chương trình game)</li>
+                                        <li><strong>$FFFA-$FFFF:</strong> Vector ngắt NMI, RESET, IRQ</li>
+                                    </ul>
+                                </div>
+                                <div class="bus-group">
+                                    <h4>Bus PPU <span>địa chỉ 14-bit · riêng biệt với CPU</span></h4>
+                                    <ul>
+                                        <li><strong>$0000-$1FFF:</strong> Pattern Tables (CHR-ROM/RAM trên băng)</li>
+                                        <li><strong>$2000-$2FFF:</strong> Nametables (mirror ngang/dọc do băng quyết định)</li>
+                                        <li><strong>$3000-$3EFF:</strong> Mirror của Nametables</li>
+                                        <li><strong>$3F00-$3F1F:</strong> Bảng màu (mirror đến $3FFF)</li>
+                                        <li><strong>OAM:</strong> 256 byte sprite nằm trong PPU, nạp qua $2004 hoặc DMA</li>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -375,15 +401,17 @@
                     <p class="section-desc">Tóm tắt tính năng đang có trong mã nguồn được đối chiếu.</p>
                 </div>
                 <div class="timeline">
-                    <div class="timeline-item current"><div class="timeline-dot"></div><div class="timeline-content glass-panel">
-                        <div class="timeline-date">Phiên bản ứng dụng: 2.6</div>
-                        <h3>Emulator desktop với bộ công cụ mở rộng</h3>
-                        <ul>
-                            <li>Mở game NES/FDS và tệp nhạc NSF; hỗ trợ nạp tệp .zip chứa ROM NES.</li>
-                            <li>Có nhiều mapper, âm thanh mở rộng, tay cầm SDL2, tuỳ chỉnh video và âm thanh.</li>
-                            <li>Có công cụ oscilloscope, EQ, xem palette/sprite/mapper, lưu trạng thái và ghi video.</li>
-                        </ul>
-                    </div></div>
+                    <div class="timeline-item current">
+                        <div class="timeline-dot"></div><div class="timeline-content glass-panel">
+                            <div class="timeline-date">Phiên bản ứng dụng: 2.6</div>
+                            <h3>Emulator desktop với bộ công cụ mở rộng</h3>
+                            <ul>
+                                <li>Mở game NES/FDS và tệp nhạc NSF; hỗ trợ nạp tệp .zip chứa ROM NES.</li>
+                                <li>Có nhiều mapper, âm thanh mở rộng, tay cầm SDL2, tuỳ chỉnh video và âm thanh.</li>
+                                <li>Có công cụ oscilloscope, EQ, xem palette/sprite/mapper, lưu trạng thái và ghi video.</li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -425,7 +453,7 @@
                         </div>
                     </div>
 
-                                      <!-- System Requirements -->
+                    <!-- System Requirements -->
                     <div class="sys-req-wrap">
                         <div class="sys-req">
                             <h4><i class="fa-solid fa-circle-check"></i> Cấu hình tối thiểu</h4>
