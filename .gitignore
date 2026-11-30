@@ -1,0 +1,67 @@
+# Ghi chú / hướng dẫn cá nhân
+.HUONG-DAN.md
+
+# Hệ điều hành
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Trình soạn thảo / IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Công cụ AI / tác nhân
+.claude/
+.opencode/
+AGENTS.md
+
+# Biến môi trường và bí mật
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Nhật ký và file tạm
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tmp
+*.temp
+*.bak
+*.cache
+
+# Node.js (nếu bổ sung sau này)
+node_modules/
+dist/
+build/
+coverage/
+.pnpm-store/
+
+# Python (dùng python3 -m http.server)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Tệp nén và bản sao lưu
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
