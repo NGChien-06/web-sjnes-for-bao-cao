@@ -1905,3 +1905,262 @@ html { -webkit-text-size-adjust: 100%; }
 h1, h2, h3, .section-title, .download-title, .hero-title,
 .blog-hero h1, .blog-detail-card h1 { text-wrap: balance; }
 p, .section-desc, .hero-subtitle, .download-desc { text-wrap: pretty; }
+
+/* ===== CẤU HÌNH TỐI THIỂU + ĐỀ NGHỊ (2 khối cạnh nhau) ===== */
+.sys-req-wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.sys-req-wrap .sys-req {
+    border: 1px solid var(--border-color);
+}
+
+.sys-req-wrap .req-items {
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.sys-req.recommended {
+    border-color: rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.06);
+}
+
+.sys-req.recommended h4 i {
+    color: var(--accent-cyan);
+}
+
+@media (max-width: 768px) {
+    .sys-req-wrap {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== KIẾN TRÚC PHẦN CỨNG: gộp 3 khối thành 1 bảng 3 cột ===== */
+.arch-diagram {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* 3 khối CPU, PPU, APU nằm chung một hàng */
+.arch-col {
+    display: contents;
+}
+
+.arch-block {
+    background: transparent;
+    border: 0;
+    border-right: 1px solid var(--border-color);
+    border-radius: 0;
+    padding: 20px 22px;
+}
+
+.arch-block:hover {
+    transform: none;
+    background: rgba(255, 255, 255, 0.025);
+    border-color: var(--border-color);
+}
+
+.apu-block {
+    border-right: 0;
+}
+
+/* Thanh BUS nằm dưới cùng, chạy suốt 3 cột */
+.arch-bus {
+    grid-column: 1 / -1;
+    order: 2;
+    padding: 12px 22px;
+    border-top: 1px solid var(--border-color);
+    background: rgba(56, 189, 248, 0.04);
+}
+
+/* Nhãn có tiếng Việt (LÕI TÍNH TOÁN, XỬ LÝ ĐỒ HỌA...): dùng font thường để dấu không bị vỡ */
+.arch-tag {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+}
+
+@media (max-width: 1024px) {
+    .arch-block {
+        padding: 18px 16px;
+    }
+}
+
+/* Màn hình hẹp: 3 phần xếp dọc trong cùng một bảng */
+@media (max-width: 860px) {
+    .arch-diagram {
+        grid-template-columns: 1fr;
+    }
+
+    .arch-block {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .apu-block {
+        border-bottom: 0;
+    }
+}
+
+/* ===== BUS dọc: cắt ngang giữa CPU và PPU (chữ nằm ngang, dễ đọc) ===== */
+.arch-diagram {
+    position: relative;
+}
+
+/* Chừa chỗ hai bên để thanh BUS không đè lên chữ */
+.cpu-block {
+    padding-right: 66px;
+    border-right-color: transparent;
+}
+
+.ppu-block {
+    padding-left: 66px;
+}
+
+.arch-bus {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% / 3);
+    width: 120px;
+    transform: translateX(-50%);
+    order: 0;
+    z-index: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    border-top: 0;
+    background: none;
+    pointer-events: none;
+}
+
+/* Đường kẻ dọc phía trên và phía dưới nhãn */
+.arch-bus .bus-line {
+    flex: 1;
+    width: 3px;
+    height: auto;
+}
+
+.arch-bus .bus-line:first-child {
+    background: linear-gradient(180deg, transparent, var(--accent-cyan));
+}
+
+.arch-bus .bus-line:last-child {
+    background: linear-gradient(180deg, var(--accent-cyan), transparent);
+}
+
+/* Nhãn nằm ngang, 3 dòng ngắn, nền đặc để che đường kẻ phía sau */
+.arch-bus .bus-label {
+    padding: 10px 14px;
+    text-align: center;
+    line-height: 1.55;
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    border-radius: 14px;
+    background: linear-gradient(rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.14)), #0c1220;
+}
+
+/* Màn hình hẹp: 3 khối xếp dọc, BUS thành thanh ngang nằm giữa CPU và PPU */
+@media (max-width: 860px) {
+    .cpu-block {
+        padding-right: 16px;
+    }
+
+    .ppu-block {
+        padding-left: 16px;
+    }
+
+    .arch-bus {
+        position: static;
+        width: auto;
+        transform: none;
+        flex-direction: row;
+        gap: 16px;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--border-color);
+        background: rgba(56, 189, 248, 0.04);
+    }
+
+    .arch-bus .bus-line:first-child,
+    .arch-bus .bus-line:last-child {
+        width: auto;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    }
+
+    /* Thanh ngang: gộp 3 dòng ngắn lại thành 1 dòng */
+    .arch-bus .bus-label br {
+        display: none;
+    }
+
+    .arch-bus .bus-label {
+        padding: 4px 12px;
+        line-height: 1.4;
+        letter-spacing: 0.08em;
+        border-radius: 999px;
+    }
+}
+/* ===== Chữ BUS nằm ngang (ghi đè bản chữ dọc ở trên) ===== */
+.cpu-block {
+    padding-right: 66px;
+}
+
+.ppu-block {
+    padding-left: 66px;
+}
+
+.arch-bus {
+    width: 120px;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+}
+
+.arch-bus .bus-label {
+    writing-mode: horizontal-tb;
+    max-height: none;
+    padding: 10px 14px;
+    line-height: 1.55;
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    border-radius: 14px;
+    background: linear-gradient(rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.14)), #0c1220;
+}
+
+@media (max-width: 860px) {
+    .cpu-block {
+        padding-right: 16px;
+    }
+
+    .ppu-block {
+        padding-left: 16px;
+    }
+
+    .arch-bus {
+        width: auto;
+        gap: 16px;
+        padding: 10px 16px;
+    }
+
+    .arch-bus .bus-label {
+        white-space: normal;
+        padding: 4px 12px;
+        line-height: 1.4;
+        letter-spacing: 0.08em;
+        border-radius: 999px;
+    }
+
+    .arch-bus .bus-label br {
+        display: none;
+    }
+}
