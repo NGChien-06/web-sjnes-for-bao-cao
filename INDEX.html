@@ -44,7 +44,6 @@
                 <a href="#about" class="nav-link"><i class="fa-solid fa-info-circle"></i> Giới thiệu</a>
                 <a href="FORUM.html" class="nav-link"><i class="fa-solid fa-pen-to-square"></i> Forum</a>
                 <a href="#features" class="nav-link"><i class="fa-solid fa-microchip"></i> Tính năng</a>
-                <a href="#controller-demo" class="nav-link"><i class="fa-solid fa-gamepad"></i> Tay cầm Demo</a>
                 <a href="#architecture" class="nav-link"><i class="fa-solid fa-sitemap"></i> Kiến trúc</a>
                 <a href="#controls" class="nav-link"><i class="fa-solid fa-keyboard"></i> Phím bấm</a>
                 <a href="#changelog" class="nav-link"><i class="fa-solid fa-code-branch"></i> Cải tiến</a>
@@ -100,9 +99,6 @@
                     </a>
                     <a href="https://github.com/NGChien-06/SJNES" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
                         <i class="fa-brands fa-github"></i> Mã Nguồn GitHub
-                    </a>
-                    <a href="#controller-demo" class="btn btn-retro">
-                        <i class="fa-solid fa-gamepad"></i> Thử Tay Cầm Ảo
                     </a>
                 </div>
 
@@ -173,99 +169,6 @@
                     <div class="feature-card"><div class="feature-icon-box speed-color"><i class="fa-solid fa-sliders"></i></div><h3>Tuỳ chỉnh khi chơi</h3><p>Tạm dừng, reset, tua nhanh khi giữ Tab, chọn tốc độ khung hình, ép xung và bật tuỳ chọn bỏ giới hạn 8 sprite.</p></div>
                     <div class="feature-card"><div class="feature-icon-box save-color"><i class="fa-solid fa-floppy-disk"></i></div><h3>Lưu trạng thái</h3><p>Phím F1 lưu và F2 nạp một slot .sjs. Tệp trạng thái phải khớp mapper của ROM đang mở; mức lưu trạng thái phụ thuộc dữ liệu mapper được hỗ trợ.</p></div>
                     <div class="feature-card"><div class="feature-icon-box gui-color"><i class="fa-solid fa-video"></i></div><h3>Ghi video</h3><p>Ghi hình gameplay bằng F7 hoặc ghi cửa sổ oscilloscope bằng F8; nhấn lại phím tương ứng để dừng.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Interactive Gamepad Section -->
-        <section id="controller-demo" class="section gamepad-section">
-            <div class="container">
-                <div class="section-header">
-                    <div class="sub-badge">Cùng nhau chơi nào</div>
-                    <h2 class="section-title">Demo tay cầm trên trình duyệt</h2>
-                    <p class="section-desc">Đây là mô phỏng tương tác trên trang web: bấm nút hoặc dùng bàn phím để xem phản hồi và nghe âm thanh minh hoạ. Demo không chạy ROM và không gửi phím vào ứng dụng SJNES.</p>
-                </div>
-
-                <div class="gamepad-showcase">
-                    <!-- Monitor Screen -->
-                    <div class="retro-screen">
-                        <div class="screen-frame">
-                            <div class="screen-glass">
-                                <div class="screen-header-bar">
-                                    <span class="screen-dot red"></span>
-                                    <span class="screen-dot yellow"></span>
-                                    <span class="screen-dot green"></span>
-                                    <span class="screen-title">SJNES VIRTUAL CRT DISPLAY</span>
-                                </div>
-                                <div class="screen-content">
-                                    <div class="screen-text-main" id="screenStatusText">HỆ THỐNG ĐÃ SẴN SÀNG</div>
-                                    <div class="screen-subtext" id="screenLastKey">Nhấn phím bất kỳ (W,A,S,D, J,K, Enter) để tương tác</div>
-                                    <div class="audio-wave-visualizer" id="waveVisualizer">
-                                        <div class="bar"></div>
-                                        <div class="bar"></div>
-                                        <div class="bar"></div>
-                                        <div class="bar"></div>
-                                        <div class="bar"></div>
-                                        <div class="bar"></div>
-                                        <div class="bar"></div>
-                                        <div class="bar"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Authentic NES Controller Component (CSS Pure) -->
-                    <div class="nes-controller" id="nesController">
-                        <!-- Controller Red Stripes -->
-                        <div class="controller-lines"></div>
-
-                        <div class="controller-top">
-                            <span class="brand-text">Nintendo</span>
-                            <span class="brand-sub">SJNES EDITION</span>
-                        </div>
-
-                        <div class="controller-body">
-                            <!-- D-Pad -->
-                            <div class="dpad-container">
-                                <div class="dpad">
-                                    <button class="dpad-btn dpad-up" data-btn="UP" data-key="w" title="Lên (W / ↑)">▲</button>
-                                    <button class="dpad-btn dpad-left" data-btn="LEFT" data-key="a" title="Trái (A / ←)">◀</button>
-                                    <div class="dpad-center"></div>
-                                    <button class="dpad-btn dpad-right" data-btn="RIGHT" data-key="d" title="Phải (D / →)">▶</button>
-                                    <button class="dpad-btn dpad-down" data-btn="DOWN" data-key="s" title="Xuống (S / ↓)">▼</button>
-                                </div>
-                            </div>
-
-                            <!-- Middle: Select & Start Buttons -->
-                            <div class="middle-buttons">
-                                <div class="pill-group">
-                                    <button class="pill-btn" data-btn="SELECT" data-key="Shift" title="Select (Shift)"></button>
-                                    <span class="pill-label">SELECT</span>
-                                </div>
-                                <div class="pill-group">
-                                    <button class="pill-btn" data-btn="START" data-key="Enter" title="Start (Enter)"></button>
-                                    <span class="pill-label">START</span>
-                                </div>
-                            </div>
-
-                            <!-- Right: A & B Buttons -->
-                            <div class="ab-buttons">
-                                <div class="round-group">
-                                    <button class="round-btn btn-b" data-btn="B" data-key="j" title="Nút B (J / Z)">B</button>
-                                    <span class="round-label">B</span>
-                                </div>
-                                <div class="round-group">
-                                    <button class="round-btn btn-a" data-btn="A" data-key="k" title="Nút A (K / X)">A</button>
-                                    <span class="round-label">A</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="controller-hint">
-                        <i class="fa-solid fa-circle-info"></i> Bạn có thể dùng phím: <b>W A S D</b> (hoặc phím mũi tên) di chuyển | <b>J</b> (Nút B) | <b>K</b> (Nút A) | <b>Enter</b> (Start) | <b>Shift</b> (Select)
-                    </div>
                 </div>
             </div>
         </section>
