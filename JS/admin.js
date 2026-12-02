@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SJNES - TRANG QUẢN TRỊ (quanri.js)
+   SJNES - TRANG QUẢN TRỊ (admin.js)
    Chỉ tài khoản có role "admin" mới được truy cập bảng điều khiển.
    ========================================================================== */
 
@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const PANEL_TITLES = {
         overview: "Tổng quan",
         users: "Quản lý người dùng",
-        posts: "Duyệt bài viết",
+        posts: "Duyệt chủ đề",
         security: "Bảo mật",
         logs: "Nhật ký hoạt động"
     };
@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let postFilter = "pending";
 
     function renderPostBadge() {
-        const pending = SJPosts.countByStatus().pending;
+        const pending = SJForum.countByStatus().pending;
         const nav = document.getElementById("pendingNavCount");
         const stat = document.getElementById("statPendingPosts");
         if (nav) {
@@ -114,13 +114,13 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderPosts() {
         const list = document.getElementById("reviewList");
         const empty = document.getElementById("reviewEmpty");
-        if (!list || typeof SJPosts === "undefined") return;
+        if (!list || typeof SJForum === "undefined") return;
 
         document.querySelectorAll("[data-post-filter]").forEach(btn => {
             btn.classList.toggle("active", btn.dataset.postFilter === postFilter);
         });
 
-        const posts = SJPosts.getAll().filter(p => postFilter === "all" || p.status === postFilter);
+        const posts = SJForum.getAll().filter(p => postFilter === "all" || p.status === postFilter);
         const STATUS = {
             pending: ["Chờ duyệt", "badge-pending"],
             approved: ["Đã đăng", "badge-active"],
@@ -147,7 +147,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const meta = document.createElement("small");
             meta.className = "review-meta";
-            meta.textContent = post.category + " · @" + post.author + " · " + formatDate(post.createdAt);
+            meta.textContent = post.category + " · @" + post.author + " · " + formatDate(post.createdAt) +
+                " · " + SJForum.countReplies(post) + " phản hồi";
 
             const summary = document.createElement("p");
             summary.className = "review-summary";
@@ -155,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const content = document.createElement("div");
             content.className = "review-content hidden";
-            SJPosts.renderBody(content, post.content);
+            SJForum.renderBody(content, post.content);
 
             item.appendChild(head);
             item.appendChild(meta);
@@ -508,17 +509,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
             let result;
             if (action === "approve") {
-                result = SJPosts.approve(id);
-                if (result.ok) toast("Đã duyệt bài viết. Bài đã hiển thị trên blog.");
+                result = SJForum.approve(id);
+                if (result.ok) toast("Đã duyệt chủ đề. Bài đã hiển thị trên forum.");
             } else if (action === "reject") {
                 const reason = window.prompt("Lý do từ chối (có thể để trống):", "");
                 if (reason === null) return;
-                result = SJPosts.reject(id, reason);
-                if (result.ok) toast("Đã từ chối bài viết.");
+                result = SJForum.reject(id, reason);
+                if (result.ok) toast("Đã từ chối chủ đề.");
             } else if (action === "delete") {
-                if (!window.confirm("Xóa vĩnh viễn bài viết này?")) return;
-                result = SJPosts.remove(id);
-                if (result.ok) toast("Đã xóa bài viết.");
+                if (!window.confirm("Xóa vĩnh viễn chủ đề này?")) return;
+                result = SJForum.remove(id);
+                if (result.ok) toast("Đã xóa chủ đề.");
             }
             if (result && !result.ok) toast(result.message);
             refreshAll();
@@ -536,7 +537,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (refreshPostsBtn) {
         refreshPostsBtn.addEventListener("click", () => {
             refreshAll();
-            toast("Đã làm mới danh sách bài viết.");
+            toast("Đã làm mới danh sách chủ đề.");
         });
     }
 

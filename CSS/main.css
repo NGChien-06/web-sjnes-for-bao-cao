@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SJNES EMULATOR - OFFICIAL WEBSITE STYLESHEET (giaodien.css)
+   SJNES EMULATOR - OFFICIAL WEBSITE STYLESHEET (main.css)
    ========================================================================== */
 
 /* --- CSS Variables & Theme Tokens --- */
@@ -1903,7 +1903,7 @@ html { -webkit-text-size-adjust: 100%; }
 /* Chống từ mồ côi (1 chữ rớt xuống dòng một mình) */
 .section-header { max-width: 860px; }
 h1, h2, h3, .section-title, .download-title, .hero-title,
-.blog-hero h1, .blog-detail-card h1 { text-wrap: balance; }
+.forum-hero h1, .forum-detail-card h1 { text-wrap: balance; }
 p, .section-desc, .hero-subtitle, .download-desc { text-wrap: pretty; }
 
 /* ===== CẤU HÌNH TỐI THIỂU + ĐỀ NGHỊ (2 khối cạnh nhau) ===== */

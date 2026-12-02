@@ -1,9 +1,9 @@
 /* ==========================================================================
-   SJNES - MODULE BÀI VIẾT BLOG (baiviet.js)
-   - Người dùng đã đăng nhập gửi bài  -> trạng thái "pending" (chờ kiểm duyệt)
+   SJNES - MODULE CHỦ ĐỀ FORUM (forum.js)
+   - Người dùng đã đăng nhập tạo chủ đề -> trạng thái "pending" (chờ kiểm duyệt)
    - Quản trị viên duyệt / từ chối    -> "approved" / "rejected"
-   - Chỉ bài "approved" mới hiện ở BLOG.html và đọc được công khai.
-   - Quản trị viên đăng bài thì được duyệt luôn.
+   - Chỉ chủ đề "approved" mới hiện ở FORUM.html và đọc được công khai.
+   - Quản trị viên tạo chủ đề thì được duyệt luôn.
    Dữ liệu lưu ở localStorage (demo phía client, giống auth.js). Muốn dùng
    thật, thay các hàm readPosts/writePosts bằng lời gọi API tới backend.
    ========================================================================== */
@@ -53,7 +53,7 @@
 
     function submit(data) {
         const s = session();
-        if (!s) return fail("Bạn cần đăng nhập để đăng bài.");
+        if (!s) return fail("Bạn cần đăng nhập để tạo chủ đề.");
 
         const title = String((data && data.title) || "").trim();
         const summary = String((data && data.summary) || "").trim();
@@ -82,13 +82,14 @@
             createdAt: now,
             reviewedAt: admin ? now : null,
             reviewedBy: admin ? s.username : null,
-            rejectReason: ""
+            rejectReason: "",
+            replies: []
         };
 
         const posts = readPosts();
         posts.push(post);
         writePosts(posts);
-        log(s.username, admin ? "Đăng bài viết \"" + title + "\"" : "Gửi bài viết chờ duyệt \"" + title + "\"");
+        log(s.username, admin ? "Đăng chủ đề \"" + title + "\"" : "Gửi chủ đề chờ duyệt \"" + title + "\"");
         return { ok: true, post: post };
     }
 
@@ -100,7 +101,7 @@
         return readPosts().find(p => p.id === id) || null;
     }
 
-    /* Đọc bài: bài đã duyệt ai cũng xem được; bài chưa duyệt chỉ tác giả / admin. */
+    /* Xem chủ đề: bài đã duyệt ai cũng xem được; bài chưa duyệt chỉ tác giả / admin. */
     function getReadable(id) {
         const post = getById(id);
         if (!post) return null;
@@ -122,10 +123,10 @@
     }
 
     function review(id, status, reason) {
-        if (!isAdmin()) return fail("Chỉ quản trị viên mới được kiểm duyệt bài viết.");
+        if (!isAdmin()) return fail("Chỉ quản trị viên mới được kiểm duyệt chủ đề.");
         const posts = readPosts();
         const post = posts.find(p => p.id === id);
-        if (!post) return fail("Không tìm thấy bài viết.");
+        if (!post) return fail("Không tìm thấy chủ đề.");
 
         const s = session();
         post.status = status;
@@ -133,7 +134,7 @@
         post.reviewedBy = s.username;
         post.rejectReason = status === "rejected" ? String(reason || "").trim().slice(0, 300) : "";
         writePosts(posts);
-        log(s.username, (status === "approved" ? "Duyệt" : "Từ chối") + " bài viết \"" + post.title + "\"");
+        log(s.username, (status === "approved" ? "Duyệt" : "Từ chối") + " chủ đề \"" + post.title + "\"");
         return { ok: true, post: post };
     }
 
@@ -145,15 +146,73 @@
         if (!s) return fail("Bạn cần đăng nhập.");
         const posts = readPosts();
         const post = posts.find(p => p.id === id);
-        if (!post) return fail("Không tìm thấy bài viết.");
+        if (!post) return fail("Không tìm thấy chủ đề.");
 
         const own = post.author === s.username;
-        /* Tác giả chỉ được xóa bài chưa được duyệt; bài đã đăng chỉ admin gỡ được. */
+        /* Tác giả chỉ được xóa chủ đề chưa được duyệt; bài đã duyệt chỉ admin gỡ được. */
         if (!(s.role === "admin" || (own && post.status !== "approved"))) {
-            return fail("Bạn không có quyền xóa bài viết này.");
+            return fail("Bạn không có quyền xóa chủ đề này.");
         }
         writePosts(posts.filter(p => p.id !== id));
-        log(s.username, "Xóa bài viết \"" + post.title + "\"");
+        log(s.username, "Xóa chủ đề \"" + post.title + "\"");
+        return { ok: true };
+    }
+
+    /* ----- Phản hồi (reply) trong một chủ đề ----- */
+
+    function getReplies(post) {
+        return post && Array.isArray(post.replies) ? post.replies.slice() : [];
+    }
+
+    function countReplies(post) {
+        return getReplies(post).length;
+    }
+
+    function addReply(postId, content) {
+        const s = session();
+        if (!s) return fail("Bạn cần đăng nhập để phản hồi.");
+
+        const text = String(content || "").trim();
+        if (text.length < 1) return fail("Nội dung phản hồi không được để trống.");
+        if (text.length > 2000) return fail("Phản hồi tối đa 2000 ký tự.");
+
+        const posts = readPosts();
+        const post = posts.find(p => p.id === postId);
+        if (!post) return fail("Không tìm thấy chủ đề.");
+
+        const canReply = post.status === "approved" || s.role === "admin" || s.username === post.author;
+        if (!canReply) return fail("Chủ đề này chưa được duyệt để phản hồi.");
+
+        if (!Array.isArray(post.replies)) post.replies = [];
+        const reply = {
+            id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+            author: s.username,
+            authorName: s.displayName || s.username,
+            content: text,
+            createdAt: new Date().toISOString()
+        };
+        post.replies.push(reply);
+        writePosts(posts);
+        log(s.username, "Phản hồi chủ đề \"" + post.title + "\"");
+        return { ok: true, reply: reply };
+    }
+
+    function removeReply(postId, replyId) {
+        const s = session();
+        if (!s) return fail("Bạn cần đăng nhập.");
+        const posts = readPosts();
+        const post = posts.find(p => p.id === postId);
+        if (!post || !Array.isArray(post.replies)) return fail("Không tìm thấy phản hồi.");
+
+        const reply = post.replies.find(r => r.id === replyId);
+        if (!reply) return fail("Không tìm thấy phản hồi.");
+        if (!(s.role === "admin" || reply.author === s.username)) {
+            return fail("Bạn không có quyền xóa phản hồi này.");
+        }
+
+        post.replies = post.replies.filter(r => r.id !== replyId);
+        writePosts(posts);
+        log(s.username, "Xóa phản hồi trong chủ đề \"" + post.title + "\"");
         return { ok: true };
     }
 
@@ -184,7 +243,7 @@
         return d.toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
     }
 
-    global.SJPosts = {
+    global.SJForum = {
         LIMITS: LIMITS,
         CATEGORIES: CATEGORIES,
         submit: submit,
@@ -195,6 +254,10 @@
         approve: approve,
         reject: reject,
         remove: remove,
+        getReplies: getReplies,
+        countReplies: countReplies,
+        addReply: addReply,
+        removeReply: removeReply,
         countByStatus: countByStatus,
         renderBody: renderBody,
         formatDate: formatDate
