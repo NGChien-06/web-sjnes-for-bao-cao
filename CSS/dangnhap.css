@@ -1048,3 +1048,22 @@ body.auth-lock {
 .auth-dialog   { max-height: 92dvh; }
 .admin-sidebar { height: 100dvh; }
 .admin-panel-head { flex-wrap: wrap; }
+/* --------------------------------------------------------------------------
+   KIỂM DUYỆT BÀI VIẾT
+   -------------------------------------------------------------------------- */
+.badge-pending { color: #fcd34d; background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.3); }
+.nav-count { margin-left: auto; min-width: 20px; padding: 1px 7px; border-radius: 999px; background: var(--nes-red); color: #fff; font-size: .7rem; font-weight: 700; text-align: center; }
+.post-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.post-filter .admin-btn.active { color: var(--text-primary); border-color: var(--accent-cyan); background: rgba(56,189,248,.12); }
+.review-list { display: grid; gap: 14px; }
+.review-item { display: grid; gap: 8px; padding: 16px 18px; border: 1px solid var(--border-color); border-radius: 12px; background: rgba(255,255,255,.03); }
+.review-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.review-head strong { font-size: 1rem; color: var(--text-primary); overflow-wrap: anywhere; }
+.review-meta { color: var(--text-muted); font-size: .8rem; }
+.review-summary { color: var(--text-secondary); font-size: .9rem; overflow-wrap: anywhere; }
+.review-content { max-height: 320px; overflow: auto; padding: 12px 14px; border-radius: 8px; background: rgba(0,0,0,.25); color: #cbd5e1; font-size: .9rem; line-height: 1.7; overflow-wrap: anywhere; }
+.review-content p { margin: 0 0 10px; }
+.review-reason { color: #fca5a5; font-size: .83rem; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-btn.success { color: #86efac; border-color: rgba(34,197,94,.3); background: rgba(34,197,94,.08); }
+.admin-btn.success:hover { background: rgba(34,197,94,.2); color: #fff; }
