@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SJNES - AUTH & ADMIN STYLES (dangnhap.css)
+   SJNES - AUTH & ADMIN STYLES (auth.css)
    Dùng chung cho modal đăng nhập trang chủ và trang quản trị ADMIN.html
    ========================================================================== */
 
@@ -1049,7 +1049,7 @@ body.auth-lock {
 .admin-sidebar { height: 100dvh; }
 .admin-panel-head { flex-wrap: wrap; }
 /* --------------------------------------------------------------------------
-   KIỂM DUYỆT BÀI VIẾT
+   KIỂM DUYỆT CHỦ ĐỀ
    -------------------------------------------------------------------------- */
 .badge-pending { color: #fcd34d; background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.3); }
 .nav-count { margin-left: auto; min-width: 20px; padding: 1px 7px; border-radius: 999px; background: var(--nes-red); color: #fff; font-size: .7rem; font-weight: 700; text-align: center; }

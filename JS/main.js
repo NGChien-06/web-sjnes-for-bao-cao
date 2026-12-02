@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SJNES EMULATOR - JAVASCRIPT LOGIC (lenh.js)
+   SJNES EMULATOR - JAVASCRIPT LOGIC (main.js)
    Features:
    - 8-Bit Web Audio Chiptune Synthesizer (Pulse/Square/Triangle waves)
    - Interactive Gamepad Event Listeners (Keyboard + Mouse/Touch)

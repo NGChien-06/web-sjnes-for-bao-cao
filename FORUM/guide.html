@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hướng dẫn tự tạo và đăng chủ đề mới trên forum SJNES.">
+    <title>Hướng dẫn viết bài | SJNES</title>
+    <link rel="icon" type="image/x-icon" href="../IMAGES/SJNES.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/main.css">
+    <link rel="stylesheet" href="../CSS/forum.css">
+</head>
+<body class="forum-detail-page">
+    <header class="forum-detail-top">
+        <a class="forum-detail-brand" href="../INDEX.html#hero"><img src="../IMAGES/SJNES.ico" alt=""> SJ<span>NES</span></a>
+        <nav aria-label="Điều hướng"><a href="../FORUM.html"><i class="fa-solid fa-arrow-left"></i> Forum</a><a href="../INDEX.html">Trang chủ</a></nav>
+    </header>
+    <main class="forum-detail-main">
+        <div class="forum-detail-breadcrumb"><a href="../FORUM.html">Forum</a><i class="fa-solid fa-chevron-right"></i><span>HƯỚNG DẪN</span></div>
+        <article class="forum-detail-card glass-panel">
+            <div class="forum-category">HƯỚNG DẪN FORUM</div>
+            <h1>Tự thêm chủ đề vào forum SJNES</h1>
+            <p class="forum-detail-lead">Tạo một trang chủ đề riêng từ mẫu, sau đó thêm thẻ chủ đề vào danh sách Forum.</p>
+            <div class="forum-detail-divider"></div>
+            <div class="forum-article-body">
+                <p><strong>Đăng bài trực tiếp:</strong> đăng nhập rồi vào <a href="../NEW-POST.html">trang đăng bài</a>; bài sẽ hiển thị sau khi quản trị viên duyệt. Hướng dẫn dưới đây dành cho cách thêm bài thủ công bằng file HTML.</p>
+                <p>Forum hiện được làm bằng HTML tĩnh. Bạn có thể viết bài trong file HTML rồi tải các file đã sửa lên hosting để đăng bài.</p>
+                <h2>1. Tải mẫu chủ đề</h2>
+                <p><a class="btn btn-primary" href="post-template.html" download><i class="fa-solid fa-download"></i> Tải file mẫu HTML</a></p>
+                <h2>2. Tạo trang riêng cho bài</h2>
+                <p>Lưu bản sao trong thư mục <code>FORUM</code> với tên ngắn, không dấu, ví dụ <code>rom-guide.html</code>. Mở file bằng VS Code hoặc Notepad và sửa tiêu đề trang, chuyên mục, tiêu đề bài, đoạn giới thiệu và phần nội dung.</p>
+                <p>Trong vùng <code>forum-article-body</code>, viết nội dung bằng các thẻ HTML: <code>&lt;p&gt;</code> cho đoạn văn, <code>&lt;h2&gt;</code> cho tiêu đề mục, <code>&lt;ul&gt;&lt;li&gt;</code> cho danh sách, và <code>&lt;a&gt;</code> cho liên kết. Giữ nguyên đường dẫn CSS, hình logo và nút quay lại.</p>
+                <h2>3. Thêm bài vào danh sách</h2>
+                <p>Mở <code>FORUM.html</code> ở thư mục gốc. Sao chép một khối <code>&lt;a class="forum-card ..."&gt;</code> trong phần <code>forum-grid</code>, rồi cập nhật tên file, chuyên mục, tiêu đề và mô tả.</p>
+                <p>Ví dụ đường dẫn bài: <code>FORUM/rom-guide.html</code>.</p>
+                <h2>4. Tải lên website</h2>
+                <p>Tải trang bài mới và phiên bản đã cập nhật của <code>FORUM.html</code> lên hosting. Giữ nguyên thư mục <code>CSS</code>, thư mục <code>IMAGES</code> và cấu trúc thư mục <code>FORUM</code> để các đường dẫn hoạt động.</p>
+                <p><strong>Lưu ý:</strong> trang tĩnh không lưu bài trực tiếp từ biểu mẫu trên website. Muốn xuất bản, cần cập nhật file và tải lên hosting; nếu muốn trình soạn thảo đăng bài trực tiếp thì cần thêm CMS hoặc backend.</p>
+            </div>
+        </article>
+        <a class="btn btn-secondary forum-back-button" href="../FORUM.html"><i class="fa-solid fa-arrow-left"></i> Quay lại Forum</a>
+    </main>
+    <footer class="forum-detail-footer">SJNES · Forum dự án</footer>
+</body>
+</html>

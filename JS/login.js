@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SJNES - TRANG CHỦ: ĐĂNG NHẬP / ĐĂNG KÝ NGƯỜI DÙNG (dangnhap.js)
+   SJNES - TRANG CHỦ: ĐĂNG NHẬP / ĐĂNG KÝ NGƯỜI DÙNG (login.js)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
