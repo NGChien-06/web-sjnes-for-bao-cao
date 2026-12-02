@@ -14,8 +14,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <link rel="stylesheet" href="CSS/giaodien.css">
-    <link rel="stylesheet" href="CSS/dangnhap.css">
+    <link rel="stylesheet" href="CSS/main.css">
+    <link rel="stylesheet" href="CSS/auth.css">
 </head>
 <body class="admin-body">
     <!-- Đăng nhập quản trị -->
@@ -78,7 +78,7 @@
                     <i class="fa-solid fa-users"></i> Quản lý người dùng
                 </button>
                 <button class="admin-nav-btn" data-admin-tab="posts">
-                    <i class="fa-solid fa-newspaper"></i> Duyệt bài viết
+                    <i class="fa-solid fa-newspaper"></i> Duyệt chủ đề
                     <span id="pendingNavCount" class="nav-count hidden">0</span>
                 </button>
                 <button class="admin-nav-btn" data-admin-tab="security">
@@ -149,7 +149,7 @@
                             <div class="admin-stat-icon blue"><i class="fa-solid fa-hourglass-half"></i></div>
                             <div>
                                 <strong id="statPendingPosts">0</strong>
-                                <span>Bài viết chờ duyệt</span>
+                                <span>Chủ đề chờ duyệt</span>
                             </div>
                         </div>
                     </div>
@@ -203,13 +203,13 @@
                     </div>
                 </section>
 
-                <!-- Duyệt bài viết -->
+                <!-- Duyệt chủ đề -->
                 <section class="admin-panel hidden" data-admin-panel="posts">
                     <div class="admin-card">
                         <div class="admin-panel-head">
                             <div>
-                                <h2>Kiểm duyệt bài viết</h2>
-                                <p>Bài do người dùng gửi chỉ hiển thị trên blog sau khi được duyệt.</p>
+                                <h2>Kiểm duyệt chủ đề</h2>
+                                <p>Bài do người dùng gửi chỉ hiển thị trên forum sau khi được duyệt.</p>
                             </div>
                             <button id="refreshPostsBtn" class="admin-btn">
                                 <i class="fa-solid fa-rotate"></i> Làm mới
@@ -222,7 +222,7 @@
                             <button class="admin-btn" data-post-filter="all">Tất cả</button>
                         </div>
                         <div id="reviewList" class="review-list"></div>
-                        <p id="reviewEmpty" class="empty-text hidden">Không có bài viết nào.</p>
+                        <p id="reviewEmpty" class="empty-text hidden">Không có chủ đề nào.</p>
                     </div>
                 </section>
 
@@ -285,7 +285,7 @@
     <div id="toastNotification" class="toast"></div>
 
     <script src="JS/auth.js"></script>
-    <script src="JS/baiviet.js"></script>
-    <script src="JS/quanri.js"></script>
+    <script src="JS/forum.js"></script>
+    <script src="JS/admin.js"></script>
 </body>
 </html>

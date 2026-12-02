@@ -1,9 +1,9 @@
 /* ==========================================================================
-   SJNES - TRANG ĐĂNG BÀI (dangbai.js)
+   SJNES - TRANG TẠO CHỦ ĐỀ (new-post.js)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-    if (typeof SJAuth === "undefined" || typeof SJPosts === "undefined") return;
+    if (typeof SJAuth === "undefined" || typeof SJForum === "undefined") return;
 
     const $ = id => document.getElementById(id);
     const loginView = $("postLoginView");
@@ -37,14 +37,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         $("postUserName").textContent = session.displayName || session.username;
         $("postModNote").textContent = session.role === "admin"
-            ? "Bài viết của quản trị viên được đăng ngay, không cần duyệt."
-            : "Bài viết sẽ được quản trị viên kiểm duyệt trước khi hiển thị công khai.";
+            ? "Chủ đề của quản trị viên được đăng ngay, không cần duyệt."
+            : "Chủ đề sẽ được quản trị viên kiểm duyệt trước khi hiển thị công khai.";
         renderMine();
     }
 
     function renderMine() {
         const list = $("myPosts");
-        const posts = SJPosts.getMine();
+        const posts = SJForum.getMine();
         list.textContent = "";
         $("myPostsEmpty").classList.toggle("hidden", posts.length > 0);
 
@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
             head.className = "my-post-head";
             const title = document.createElement(post.status === "approved" ? "a" : "strong");
             title.textContent = post.title;
-            if (post.status === "approved") title.href = "BAI-VIET.html?id=" + encodeURIComponent(post.id);
+            if (post.status === "approved") title.href = "POST.html?id=" + encodeURIComponent(post.id);
             const info = STATUS[post.status] || STATUS.pending;
             const badge = document.createElement("span");
             badge.className = "badge " + info[1];
@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
             item.appendChild(head);
 
             const meta = document.createElement("small");
-            meta.textContent = post.category + " · " + SJPosts.formatDate(post.createdAt);
+            meta.textContent = post.category + " · " + SJForum.formatDate(post.createdAt);
             item.appendChild(meta);
 
             if (post.status === "rejected" && post.rejectReason) {
@@ -82,8 +82,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 del.className = "admin-btn danger";
                 del.innerHTML = '<i class="fa-solid fa-trash"></i> Xóa';
                 del.addEventListener("click", () => {
-                    if (!window.confirm("Xóa bài \"" + post.title + "\"?")) return;
-                    const r = SJPosts.remove(post.id);
+                    if (!window.confirm("Xóa chủ đề \"" + post.title + "\"?")) return;
+                    const r = SJForum.remove(post.id);
                     if (!r.ok) setMsg(errorEl, r.message);
                     renderMine();
                 });
@@ -93,14 +93,14 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    SJPosts.CATEGORIES.forEach(name => {
+    SJForum.CATEGORIES.forEach(name => {
         const opt = document.createElement("option");
         opt.value = name;
         opt.textContent = name;
         $("postCategory").appendChild(opt);
     });
-    counter("postSummary", "summaryCount", SJPosts.LIMITS.summary);
-    counter("postContent", "contentCount", SJPosts.LIMITS.content);
+    counter("postSummary", "summaryCount", SJForum.LIMITS.summary);
+    counter("postContent", "contentCount", SJForum.LIMITS.content);
 
     $("postLoginForm").addEventListener("submit", event => {
         event.preventDefault();
@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
     form.addEventListener("submit", event => {
         event.preventDefault();
         setMsg(errorEl, ""); setMsg(successEl, "");
-        const r = SJPosts.submit({
+        const r = SJForum.submit({
             title: $("postTitle").value,
             category: $("postCategory").value,
             summary: $("postSummary").value,
@@ -123,11 +123,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!r.ok) { setMsg(errorEl, r.message); return; }
 
         form.reset();
-        $("summaryCount").textContent = "(0/" + SJPosts.LIMITS.summary + ")";
-        $("contentCount").textContent = "(0/" + SJPosts.LIMITS.content + ")";
+        $("summaryCount").textContent = "(0/" + SJForum.LIMITS.summary + ")";
+        $("contentCount").textContent = "(0/" + SJForum.LIMITS.content + ")";
         setMsg(successEl, r.post.status === "approved"
-            ? "Đã đăng bài thành công."
-            : "Đã gửi bài. Bài viết đang chờ quản trị viên kiểm duyệt.");
+            ? "Đã đăng chủ đề thành công."
+            : "Đã gửi chủ đề. Chủ đề đang chờ quản trị viên kiểm duyệt.");
         renderMine();
     });
 
