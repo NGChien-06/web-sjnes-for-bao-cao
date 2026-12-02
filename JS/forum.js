@@ -345,6 +345,50 @@
         return { ok: true };
     }
 
+    /* Tạo (nếu chưa có) một chủ đề cho các trang chủ đề tĩnh (FORUM/*.html)
+       để các chủ đề mẫu cũng có lượt xem, cảm xúc và bình luận. */
+    function ensureThread(seed) {
+        if (!seed || !seed.id) return null;
+        const posts = readPosts();
+        let post = posts.find(p => p.id === seed.id);
+        if (!post) {
+            const now = seed.createdAt || new Date().toISOString();
+            const seededReplies = Array.isArray(seed.replies) ? seed.replies.map((reply, index) => ({
+                id: reply.id || ("seed-" + seed.id + "-" + index),
+                author: reply.author || "user",
+                authorName: reply.authorName || "Người dùng",
+                content: String(reply.content || ""),
+                createdAt: reply.createdAt || now,
+                likes: Array.isArray(reply.likes) ? reply.likes.slice() : [],
+                quote: reply.quote || null
+            })) : [];
+            const lastActivity = seededReplies.reduce((latest, reply) =>
+                String(reply.createdAt) > latest ? String(reply.createdAt) : latest, String(now));
+            post = {
+                id: seed.id,
+                title: seed.title || "Chủ đề",
+                summary: seed.summary || "",
+                content: seed.content || "",
+                category: seed.category || "KHÁC",
+                author: seed.author || "admin",
+                authorName: seed.authorName || "Quản trị viên",
+                status: "approved",
+                createdAt: now,
+                reviewedAt: now,
+                reviewedBy: seed.author || "admin",
+                rejectReason: "",
+                replies: seededReplies,
+                likes: [],
+                views: 0,
+                lastActivityAt: lastActivity,
+                pinned: !!seed.pinned
+            };
+            posts.push(post);
+            writePosts(posts);
+        }
+        return post;
+    }
+
     function countByStatus() {
         const c = { pending: 0, approved: 0, rejected: 0 };
         readPosts().forEach(p => { if (c[p.status] !== undefined) c[p.status]++; });
@@ -398,6 +442,7 @@
         search: search,
         getStats: getStats,
         getAuthorStats: getAuthorStats,
+        ensureThread: ensureThread,
         countByStatus: countByStatus,
         renderBody: renderBody,
         formatDate: formatDate
