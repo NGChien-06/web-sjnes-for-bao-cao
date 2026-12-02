@@ -4,7 +4,7 @@ Trang web giới thiệu dự án **SJNES** - trình giả lập Nintendo Entert
 
 ## Tính năng chính
 
-- Giao diện retro-modern với hiệu ứng CRT, tay cầm NES tương tác và âm thanh 8-bit.
+- Giao diện retro-modern với hiệu ứng CRT và điều hướng mượt.
 - Giới thiệu dự án, tính năng, kiến trúc phần cứng, bảng phím bấm và lộ trình phát triển.
 - Forum gồm danh sách chủ đề theo chuyên mục, trang chi tiết và phản hồi (reply) trong từng chủ đề.
 - Người dùng đã đăng nhập có thể tạo chủ đề tại `NEW-POST.html` và phản hồi trong trang chủ đề; chủ đề chỉ hiển thị công khai sau khi quản trị viên duyệt.
@@ -51,7 +51,7 @@ Trang web giới thiệu dự án **SJNES** - trình giả lập Nintendo Entert
 │   ├── forum.js            # Lưu chủ đề, phản hồi, trạng thái duyệt và phân quyền
 │   ├── new-post.js         # Logic trang tạo chủ đề
 │   ├── admin.js            # Logic bảng điều khiển quản trị
-│   └── main.js             # Hiệu ứng trang chủ, tay cầm ảo, âm thanh, CRT
+│   └── main.js             # Hiệu ứng trang chủ, menu di động, CRT, toast
 ├── IMAGES/
 │   └── SJNES.ico
 └── README.md
