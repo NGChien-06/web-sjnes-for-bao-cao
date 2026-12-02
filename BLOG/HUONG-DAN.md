@@ -10,3 +10,7 @@ Mỗi bài viết là một trang HTML riêng trong thư mục `BLOG`. Trang dan
 Nội dung bài viết dùng HTML cơ bản: `<p>` cho đoạn văn, `<h2>` cho tiêu đề mục, `<ul><li>` cho danh sách, `<a href="...">` cho liên kết. Giữ nguyên các đường dẫn stylesheet và nút quay lại trong file mẫu.
 
 Website hiện là HTML tĩnh, chưa có trình biên tập bài viết trực tiếp trên hosting. Phần đăng nhập chỉ dùng cho tài khoản người dùng và quản trị viên, không dùng để đăng bài. Muốn đăng bài, hãy sửa các file như các bước trên rồi tải phiên bản cập nhật lên website.
+
+## Cách mới: đăng bài trực tiếp
+
+Người dùng đăng nhập rồi vào `DANG-BAI.html` để gửi bài. Bài sẽ chờ quản trị viên duyệt tại `ADMIN.html` → Duyệt bài viết; sau khi duyệt sẽ tự xuất hiện trong `BLOG.html`. Cách sửa file HTML thủ công ở trên vẫn dùng được cho bài của dự án.

@@ -74,3 +74,20 @@
 .blog-hero h1 { font-size: clamp(2rem, 8vw, 5.4rem); }
 .blog-article code, .blog-article-body code { overflow-wrap: anywhere; }
 .blog-detail-top nav { flex-wrap: wrap; }
+/* Đăng bài, kiểm duyệt, bài cộng đồng */
+.blog-community-title { margin: 44px 0 18px; color: var(--text-primary); font-size: 1.25rem; }
+.blog-card-author { margin-bottom: 14px; color: var(--text-muted); font-size: .8rem; }
+.post-link { color: var(--accent-cyan); text-decoration: underline; }
+.post-byline { margin-top: 10px; color: var(--text-muted); font-size: .85rem; }
+.post-form .post-field { width: 100%; padding: 12px 14px; background: rgba(7,9,14,.7); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); font-family: inherit; font-size: .95rem; line-height: 1.6; resize: vertical; }
+.post-form .post-field:focus { outline: none; border-color: var(--accent-cyan); box-shadow: 0 0 0 3px rgba(56,189,248,.12); }
+.post-form select.post-field option { background: #0b0f19; }
+.post-count { margin-left: 6px; color: var(--text-muted); font-weight: 400; }
+.post-mine { margin-top: 24px; }
+.my-post-list { display: grid; gap: 12px; margin-top: 14px; }
+.my-post-item { display: grid; gap: 6px; justify-items: start; padding: 14px 16px; border: 1px solid var(--border-color); border-radius: 10px; background: rgba(0,0,0,.18); }
+.my-post-head { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; }
+.my-post-head a { color: var(--accent-cyan); font-weight: 700; }
+.my-post-item small { color: var(--text-muted); }
+.my-post-reason { color: #fca5a5; font-size: .85rem; }
+.post-logout { margin-top: 20px; }

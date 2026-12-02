@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="CSS/giaodien.css">
+    <link rel="stylesheet" href="CSS/dangnhap.css">
     <link rel="stylesheet" href="CSS/blog.css">
 </head>
 <body>
@@ -81,9 +82,13 @@
                         <span class="blog-read-more">Đọc bài <i class="fa-solid fa-arrow-right"></i></span>
                     </a>
                 </div>
+                <div id="communityPosts" class="hidden">
+                    <h3 class="blog-community-title">Bài viết từ cộng đồng</h3>
+                    <div id="communityGrid" class="blog-grid"></div>
+                </div>
                 <aside class="blog-write-cta glass-panel">
-                    <div><strong>Muốn tự viết bài mới?</strong><span>Tải mẫu bài viết và làm theo hướng dẫn thêm bài vào danh sách.</span></div>
-                    <a href="BLOG/HUONG-DAN.html" class="btn btn-secondary">Xem hướng dẫn <i class="fa-solid fa-arrow-right"></i></a>
+                    <div><strong>Muốn tự viết bài mới?</strong><span>Đăng nhập và gửi bài ngay. Bài viết sẽ hiển thị sau khi quản trị viên kiểm duyệt.</span></div>
+                    <a href="DANG-BAI.html" class="btn btn-primary"><i class="fa-solid fa-pen"></i> Viết bài</a>
                 </aside>
             </div>
         </section>
@@ -95,6 +100,39 @@
             <p>Blog dự án SJNES · <a href="INDEX.html">Quay về trang chủ</a> · <a href="https://github.com/NGChien-06/SJNES" target="_blank" rel="noopener noreferrer">Mã nguồn GitHub</a></p>
         </div>
     </footer>
+    <script src="JS/auth.js"></script>
+    <script src="JS/baiviet.js"></script>
+    <script>
+        (function () {
+            const posts = SJPosts.getApproved();
+            if (!posts.length) return;
+            const grid = document.getElementById('communityGrid');
+            posts.forEach(post => {
+                const a = document.createElement('a');
+                a.className = 'blog-card glass-panel';
+                a.href = 'BAI-VIET.html?id=' + encodeURIComponent(post.id);
+                const icon = document.createElement('span');
+                icon.className = 'blog-card-icon';
+                icon.innerHTML = '<i class="fa-solid fa-pen-nib"></i>';
+                const cat = document.createElement('span');
+                cat.className = 'blog-category';
+                cat.textContent = post.category;
+                const h3 = document.createElement('h3');
+                h3.textContent = post.title;
+                const p = document.createElement('p');
+                p.textContent = post.summary;
+                const by = document.createElement('small');
+                by.className = 'blog-card-author';
+                by.textContent = 'Bởi ' + post.authorName;
+                const more = document.createElement('span');
+                more.className = 'blog-read-more';
+                more.innerHTML = 'Đọc bài <i class="fa-solid fa-arrow-right"></i>';
+                [icon, cat, h3, p, by, more].forEach(el => a.appendChild(el));
+                grid.appendChild(a);
+            });
+            document.getElementById('communityPosts').classList.remove('hidden');
+        })();
+    </script>
     <script>
         const mobileToggle = document.getElementById('mobileToggle');
         const navMenu = document.getElementById('navMenu');

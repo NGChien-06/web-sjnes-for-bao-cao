@@ -29,6 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const PANEL_TITLES = {
         overview: "Tổng quan",
         users: "Quản lý người dùng",
+        posts: "Duyệt bài viết",
         security: "Bảo mật",
         logs: "Nhật ký hoạt động"
     };
@@ -97,6 +98,105 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    let postFilter = "pending";
+
+    function renderPostBadge() {
+        const pending = SJPosts.countByStatus().pending;
+        const nav = document.getElementById("pendingNavCount");
+        const stat = document.getElementById("statPendingPosts");
+        if (nav) {
+            nav.textContent = pending;
+            nav.classList.toggle("hidden", pending === 0);
+        }
+        if (stat) stat.textContent = pending;
+    }
+
+    function renderPosts() {
+        const list = document.getElementById("reviewList");
+        const empty = document.getElementById("reviewEmpty");
+        if (!list || typeof SJPosts === "undefined") return;
+
+        document.querySelectorAll("[data-post-filter]").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.postFilter === postFilter);
+        });
+
+        const posts = SJPosts.getAll().filter(p => postFilter === "all" || p.status === postFilter);
+        const STATUS = {
+            pending: ["Chờ duyệt", "badge-pending"],
+            approved: ["Đã đăng", "badge-active"],
+            rejected: ["Bị từ chối", "badge-locked"]
+        };
+
+        list.textContent = "";
+        empty.classList.toggle("hidden", posts.length > 0);
+
+        posts.forEach(post => {
+            const item = document.createElement("article");
+            item.className = "review-item";
+
+            const head = document.createElement("div");
+            head.className = "review-head";
+            const title = document.createElement("strong");
+            title.textContent = post.title;
+            const info = STATUS[post.status] || STATUS.pending;
+            const badge = document.createElement("span");
+            badge.className = "badge " + info[1];
+            badge.textContent = info[0];
+            head.appendChild(title);
+            head.appendChild(badge);
+
+            const meta = document.createElement("small");
+            meta.className = "review-meta";
+            meta.textContent = post.category + " · @" + post.author + " · " + formatDate(post.createdAt);
+
+            const summary = document.createElement("p");
+            summary.className = "review-summary";
+            summary.textContent = post.summary;
+
+            const content = document.createElement("div");
+            content.className = "review-content hidden";
+            SJPosts.renderBody(content, post.content);
+
+            item.appendChild(head);
+            item.appendChild(meta);
+            item.appendChild(summary);
+            item.appendChild(content);
+
+            if (post.status === "rejected" && post.rejectReason) {
+                const reason = document.createElement("p");
+                reason.className = "review-reason";
+                reason.textContent = "Lý do từ chối: " + post.rejectReason;
+                item.appendChild(reason);
+            }
+
+            const actions = document.createElement("div");
+            actions.className = "review-actions";
+            const addBtn = (action, label, icon, cls) => {
+                const b = document.createElement("button");
+                b.className = "admin-btn" + (cls ? " " + cls : "");
+                b.dataset.postAction = action;
+                b.dataset.postId = post.id;
+                b.innerHTML = '<i class="fa-solid ' + icon + '"></i> ' + label;
+                actions.appendChild(b);
+            };
+            addBtn("view", "Xem nội dung", "fa-eye");
+            if (post.status !== "approved") addBtn("approve", "Duyệt", "fa-check", "success");
+            if (post.status !== "rejected") addBtn("reject", "Từ chối", "fa-ban", "danger");
+            addBtn("delete", "Xóa", "fa-trash", "danger");
+            item.appendChild(actions);
+
+            list.appendChild(item);
+        });
+    }
+
+    function refreshAll() {
+        renderPostBadge();
+        renderPosts();
+        renderStats();
+        renderRecentActivity();
+        renderLogs();
+    }
+
     function showDashboard() {
         if (loginView) loginView.classList.add("hidden");
         if (dashboard) dashboard.classList.remove("hidden");
@@ -109,6 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
         renderUsers();
         renderRecentActivity();
         renderLogs();
+        renderPostBadge();
     }
 
     function switchPanel(name) {
@@ -122,6 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (name === "overview") renderStats();
         if (name === "users") renderUsers();
         if (name === "logs") renderLogs();
+        if (name === "posts") renderPosts();
     }
 
     navButtons.forEach(btn => {
@@ -384,6 +486,57 @@ document.addEventListener("DOMContentLoaded", () => {
             renderStats();
             renderRecentActivity();
             renderLogs();
+        });
+    }
+
+    const reviewList = document.getElementById("reviewList");
+    if (reviewList) {
+        reviewList.addEventListener("click", (event) => {
+            const btn = event.target.closest("button[data-post-action]");
+            if (!btn) return;
+            const id = btn.dataset.postId;
+            const action = btn.dataset.postAction;
+
+            if (action === "view") {
+                const content = btn.closest(".review-item").querySelector(".review-content");
+                const hidden = content.classList.toggle("hidden");
+                btn.innerHTML = hidden
+                    ? '<i class="fa-solid fa-eye"></i> Xem nội dung'
+                    : '<i class="fa-solid fa-eye-slash"></i> Ẩn nội dung';
+                return;
+            }
+
+            let result;
+            if (action === "approve") {
+                result = SJPosts.approve(id);
+                if (result.ok) toast("Đã duyệt bài viết. Bài đã hiển thị trên blog.");
+            } else if (action === "reject") {
+                const reason = window.prompt("Lý do từ chối (có thể để trống):", "");
+                if (reason === null) return;
+                result = SJPosts.reject(id, reason);
+                if (result.ok) toast("Đã từ chối bài viết.");
+            } else if (action === "delete") {
+                if (!window.confirm("Xóa vĩnh viễn bài viết này?")) return;
+                result = SJPosts.remove(id);
+                if (result.ok) toast("Đã xóa bài viết.");
+            }
+            if (result && !result.ok) toast(result.message);
+            refreshAll();
+        });
+    }
+
+    document.querySelectorAll("[data-post-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            postFilter = btn.dataset.postFilter;
+            renderPosts();
+        });
+    });
+
+    const refreshPostsBtn = document.getElementById("refreshPostsBtn");
+    if (refreshPostsBtn) {
+        refreshPostsBtn.addEventListener("click", () => {
+            refreshAll();
+            toast("Đã làm mới danh sách bài viết.");
         });
     }
 

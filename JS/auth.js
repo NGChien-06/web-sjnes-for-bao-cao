@@ -251,6 +251,7 @@
         setUserStatus: setUserStatus,
         deleteUser: deleteUser,
         changePassword: changePassword,
-        getActivity: getActivity
+        getActivity: getActivity,
+        logActivity: addActivity
     };
 })(window);

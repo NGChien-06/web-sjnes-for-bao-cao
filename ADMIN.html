@@ -77,6 +77,10 @@
                 <button class="admin-nav-btn" data-admin-tab="users">
                     <i class="fa-solid fa-users"></i> Quản lý người dùng
                 </button>
+                <button class="admin-nav-btn" data-admin-tab="posts">
+                    <i class="fa-solid fa-newspaper"></i> Duyệt bài viết
+                    <span id="pendingNavCount" class="nav-count hidden">0</span>
+                </button>
                 <button class="admin-nav-btn" data-admin-tab="security">
                     <i class="fa-solid fa-shield-halved"></i> Bảo mật
                 </button>
@@ -141,6 +145,13 @@
                                 <span>Quản trị viên</span>
                             </div>
                         </div>
+                        <div class="admin-stat-card">
+                            <div class="admin-stat-icon blue"><i class="fa-solid fa-hourglass-half"></i></div>
+                            <div>
+                                <strong id="statPendingPosts">0</strong>
+                                <span>Bài viết chờ duyệt</span>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="admin-card">
@@ -189,6 +200,29 @@
                             </table>
                         </div>
                         <p id="usersEmpty" class="empty-text hidden">Không tìm thấy người dùng phù hợp.</p>
+                    </div>
+                </section>
+
+                <!-- Duyệt bài viết -->
+                <section class="admin-panel hidden" data-admin-panel="posts">
+                    <div class="admin-card">
+                        <div class="admin-panel-head">
+                            <div>
+                                <h2>Kiểm duyệt bài viết</h2>
+                                <p>Bài do người dùng gửi chỉ hiển thị trên blog sau khi được duyệt.</p>
+                            </div>
+                            <button id="refreshPostsBtn" class="admin-btn">
+                                <i class="fa-solid fa-rotate"></i> Làm mới
+                            </button>
+                        </div>
+                        <div class="post-filter" id="postFilter">
+                            <button class="admin-btn active" data-post-filter="pending">Chờ duyệt</button>
+                            <button class="admin-btn" data-post-filter="approved">Đã đăng</button>
+                            <button class="admin-btn" data-post-filter="rejected">Bị từ chối</button>
+                            <button class="admin-btn" data-post-filter="all">Tất cả</button>
+                        </div>
+                        <div id="reviewList" class="review-list"></div>
+                        <p id="reviewEmpty" class="empty-text hidden">Không có bài viết nào.</p>
                     </div>
                 </section>
 
@@ -251,6 +285,7 @@
     <div id="toastNotification" class="toast"></div>
 
     <script src="JS/auth.js"></script>
+    <script src="JS/baiviet.js"></script>
     <script src="JS/quanri.js"></script>
 </body>
 </html>
