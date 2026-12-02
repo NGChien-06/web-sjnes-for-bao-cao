@@ -580,3 +580,23 @@
     .forum-post-main { padding: 16px; }
     .forum-controls { gap: 10px; }
 }
+
+/* ===== Bình luận trên trang chủ đề tĩnh ===== */
+.static-thread { margin-top: 18px; }
+.static-thread-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.static-thread-head h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+}
+.static-thread-head h2 i { color: var(--accent-cyan); margin-right: 4px; }
+.static-thread-head h2 span { color: var(--accent-cyan); font-size: .9rem; }
+.st-reply-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.st-form { margin-top: 14px; }

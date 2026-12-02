@@ -117,7 +117,25 @@ document.addEventListener("DOMContentLoaded", () => {
         if (noResult) noResult.classList.toggle("hidden", visible > 0);
     }
 
+    /* Đồng bộ số liệu các chủ đề tĩnh nếu người dùng đã mở/bình luận */
+    function syncStaticRows() {
+        document.querySelectorAll('.forum-topic[data-static="true"]').forEach(row => {
+            const match = (row.getAttribute("href") || "").match(/^FORUM\/([^/?#]+)\.html/);
+            if (!match) return;
+            const thread = SJForum.getReadable("static:" + match[1]);
+            if (!thread) return;
+            const replies = SJForum.countReplies(thread);
+            const views = SJForum.getViews(thread);
+            row.dataset.replies = String(replies);
+            row.dataset.views = String(views);
+            const counts = row.querySelectorAll(".forum-topic-count strong");
+            if (counts[0]) counts[0].textContent = replies;
+            if (counts[1]) counts[1].textContent = views;
+        });
+    }
+
     function refresh() {
+        syncStaticRows();
         document.querySelectorAll(".forum-topic-list").forEach(sortTopicsInList);
         applyFilter();
     }
