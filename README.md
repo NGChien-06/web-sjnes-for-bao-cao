@@ -6,7 +6,8 @@ Trang web giới thiệu dự án **SJNES** - trình giả lập Nintendo Entert
 
 - Giao diện retro-modern với hiệu ứng CRT và điều hướng mượt.
 - Giới thiệu dự án, tính năng, kiến trúc phần cứng, bảng phím bấm và lộ trình phát triển.
-- Forum gồm danh sách chủ đề theo chuyên mục, trang chi tiết và phản hồi (reply) trong từng chủ đề.
+- Diễn đàn kiểu forum: danh sách chủ đề theo chuyên mục, tìm kiếm, lọc khu vực, sắp xếp theo mới nhất / trả lời / lượt xem.
+- Chủ đề ghim, lượt xem, thả tim, trích dẫn (quote), phân trang phản hồi và hồ sơ tác giả trong mỗi bài viết.
 - Người dùng đã đăng nhập có thể tạo chủ đề tại `NEW-POST.html` và phản hồi trong trang chủ đề; chủ đề chỉ hiển thị công khai sau khi quản trị viên duyệt.
 - Đăng nhập / đăng ký tài khoản người dùng ngay trên trang chủ.
 - Trang quản trị riêng cho tài khoản admin:
@@ -48,7 +49,9 @@ Trang web giới thiệu dự án **SJNES** - trình giả lập Nintendo Entert
 ├── JS/
 │   ├── auth.js             # Xử lý tài khoản, phiên đăng nhập, phân quyền
 │   ├── login.js            # Logic modal đăng nhập / đăng ký trên trang chủ
-│   ├── forum.js            # Lưu chủ đề, phản hồi, trạng thái duyệt và phân quyền
+│   ├── forum.js            # Lưu chủ đề, phản hồi, thả tim, lượt xem, trạng thái duyệt
+│   ├── forum-list.js       # Tìm kiếm, lọc, sắp xếp danh sách và thống kê diễn đàn
+│   ├── thread.js           # Hiển thị chủ đề, trích dẫn, thả tim, phân trang phản hồi
 │   ├── new-post.js         # Logic trang tạo chủ đề
 │   ├── admin.js            # Logic bảng điều khiển quản trị
 │   └── main.js             # Hiệu ứng trang chủ, menu di động, CRT, toast
@@ -65,6 +68,13 @@ Trang web giới thiệu dự án **SJNES** - trình giả lập Nintendo Entert
 4. Chủ đề **Đã đăng** xuất hiện ở mục "Chủ đề từ cộng đồng" trong `FORUM.html`. Chủ đề bị từ chối hiển thị lý do ở trang của tác giả.
 5. Người dùng đã đăng nhập có thể gửi **phản hồi** trong trang chủ đề (`POST.html`); tác giả phản hồi hoặc admin có thể xóa phản hồi.
 6. Chủ đề của tài khoản admin được đăng ngay, không cần duyệt.
+
+## Chức năng diễn đàn
+
+- **Tìm kiếm** theo tiêu đề, tác giả, chuyên mục; **lọc** theo khu vực và **sắp xếp** theo mới nhất / nhiều trả lời / nhiều lượt xem (`JS/forum-list.js`).
+- **Chủ đề ghim** hiển thị đầu danh sách; mỗi chủ đề có số trả lời, lượt xem và hoạt động cuối.
+- **Trang chủ đề** hiển thị hồ sơ tác giả (vai trò, ngày tham gia, số bài viết), nội dung, **thả tim**, **trích dẫn** và **phân trang phản hồi** (`JS/thread.js`).
+- Lượt xem tăng khi mở chủ đề; số liệu thống kê và "Bài mới nhất" ở sidebar được cập nhật động.
 
 Nội dung chủ đề và phản hồi là văn bản thường (tách đoạn bằng dòng trống) và luôn được hiển thị bằng `textContent`, nên mã HTML/JS chèn vào sẽ không được thực thi.
 
