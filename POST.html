@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài viết | Blog SJNES</title>
+    <link rel="icon" type="image/x-icon" href="IMAGES/SJNES.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="CSS/giaodien.css">
+    <link rel="stylesheet" href="CSS/dangnhap.css">
+    <link rel="stylesheet" href="CSS/blog.css">
+</head>
+<body class="blog-detail-page">
+    <header class="blog-detail-top">
+        <a class="blog-detail-brand" href="INDEX.html#hero"><img src="IMAGES/SJNES.ico" alt=""> SJ<span>NES</span></a>
+        <nav aria-label="Điều hướng bài viết"><a href="BLOG.html"><i class="fa-solid fa-arrow-left"></i> Tất cả bài viết</a><a href="INDEX.html">Trang chủ</a></nav>
+    </header>
+    <main class="blog-detail-main">
+        <div class="blog-detail-breadcrumb"><a href="BLOG.html">Blog</a><i class="fa-solid fa-chevron-right"></i><span id="postCrumb">BÀI VIẾT</span></div>
+        <article id="postArticle" class="blog-detail-card glass-panel hidden">
+            <div id="postStatusNote" class="auth-error hidden"></div>
+            <div class="blog-category" id="postCat"></div>
+            <h1 id="postTitle"></h1>
+            <p class="blog-detail-lead" id="postLead"></p>
+            <p class="post-byline" id="postByline"></p>
+            <div class="blog-detail-divider"></div>
+            <div class="blog-article-body" id="postBody"></div>
+        </article>
+        <section id="postMissing" class="blog-detail-card glass-panel hidden">
+            <h1>Không tìm thấy bài viết</h1>
+            <p class="blog-detail-lead">Bài viết không tồn tại, đang chờ kiểm duyệt hoặc đã bị gỡ.</p>
+        </section>
+        <a class="btn btn-secondary blog-back-button" href="BLOG.html"><i class="fa-solid fa-arrow-left"></i> Quay lại danh sách bài viết</a>
+    </main>
+    <footer class="blog-detail-footer">SJNES · Blog dự án</footer>
+    <script src="JS/auth.js"></script>
+    <script src="JS/baiviet.js"></script>
+    <script>
+        (function () {
+            const $ = id => document.getElementById(id);
+            const id = new URLSearchParams(location.search).get("id") || "";
+            const post = SJPosts.getReadable(id);
+            if (!post) { $("postMissing").classList.remove("hidden"); return; }
+
+            document.title = post.title + " | Blog SJNES";
+            $("postCrumb").textContent = post.category;
+            $("postCat").textContent = post.category;
+            $("postTitle").textContent = post.title;
+            $("postLead").textContent = post.summary;
+            $("postByline").textContent = "Tác giả: " + post.authorName + " · " + SJPosts.formatDate(post.createdAt);
+            SJPosts.renderBody($("postBody"), post.content);
+            if (post.status !== "approved") {
+                const note = $("postStatusNote");
+                note.textContent = post.status === "pending"
+                    ? "Bài viết đang chờ kiểm duyệt - chỉ bạn và quản trị viên nhìn thấy."
+                    : "Bài viết bị từ chối" + (post.rejectReason ? ": " + post.rejectReason : ".");
+                note.classList.remove("hidden");
+            }
+            $("postArticle").classList.remove("hidden");
+        })();
+    </script>
+</body>
+</html>
