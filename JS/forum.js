@@ -51,6 +51,31 @@
         return list.slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
     }
 
+    function toArray(value) {
+        return Array.isArray(value) ? value : [];
+    }
+
+    function lastActivityAt(post) {
+        let latest = post && post.createdAt ? String(post.createdAt) : "";
+        toArray(post && post.replies).forEach(reply => {
+            if (String(reply.createdAt) > latest) latest = String(reply.createdAt);
+        });
+        return latest;
+    }
+
+    function newestActivityFirst(list) {
+        return list.slice().sort((a, b) => lastActivityAt(b).localeCompare(lastActivityAt(a)));
+    }
+
+    function getViews(post) {
+        const views = parseInt(post && post.views, 10);
+        return Number.isFinite(views) && views > 0 ? views : 0;
+    }
+
+    function countLikes(target) {
+        return toArray(target && target.likes).length;
+    }
+
     function submit(data) {
         const s = session();
         if (!s) return fail("Bạn cần đăng nhập để tạo chủ đề.");
@@ -83,7 +108,10 @@
             reviewedAt: admin ? now : null,
             reviewedBy: admin ? s.username : null,
             rejectReason: "",
-            replies: []
+            replies: [],
+            likes: [],
+            views: 0,
+            lastActivityAt: now
         };
 
         const posts = readPosts();
@@ -168,7 +196,7 @@
         return getReplies(post).length;
     }
 
-    function addReply(postId, content) {
+    function addReply(postId, content, quote) {
         const s = session();
         if (!s) return fail("Bạn cần đăng nhập để phản hồi.");
 
@@ -183,18 +211,119 @@
         const canReply = post.status === "approved" || s.role === "admin" || s.username === post.author;
         if (!canReply) return fail("Chủ đề này chưa được duyệt để phản hồi.");
 
+        const now = new Date().toISOString();
         if (!Array.isArray(post.replies)) post.replies = [];
         const reply = {
             id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
             author: s.username,
             authorName: s.displayName || s.username,
             content: text,
-            createdAt: new Date().toISOString()
+            createdAt: now,
+            likes: [],
+            quote: quote && quote.author ? {
+                author: String(quote.author),
+                content: String(quote.content || "").slice(0, 500)
+            } : null
         };
         post.replies.push(reply);
+        post.lastActivityAt = now;
         writePosts(posts);
         log(s.username, "Phản hồi chủ đề \"" + post.title + "\"");
         return { ok: true, reply: reply };
+    }
+
+    function incrementView(postId) {
+        const posts = readPosts();
+        const post = posts.find(p => p.id === postId);
+        if (!post || post.status !== "approved") return null;
+        post.views = getViews(post) + 1;
+        writePosts(posts);
+        return post.views;
+    }
+
+    function togglePostLike(postId) {
+        const s = session();
+        if (!s) return fail("Bạn cần đăng nhập để thả tim.");
+        const posts = readPosts();
+        const post = posts.find(p => p.id === postId);
+        if (!post) return fail("Không tìm thấy chủ đề.");
+        if (!Array.isArray(post.likes)) post.likes = [];
+        const index = post.likes.indexOf(s.username);
+        if (index >= 0) post.likes.splice(index, 1);
+        else post.likes.push(s.username);
+        writePosts(posts);
+        return { ok: true, liked: index < 0, count: post.likes.length };
+    }
+
+    function toggleReplyLike(postId, replyId) {
+        const s = session();
+        if (!s) return fail("Bạn cần đăng nhập để thả tim.");
+        const posts = readPosts();
+        const post = posts.find(p => p.id === postId);
+        if (!post) return fail("Không tìm thấy chủ đề.");
+        const reply = toArray(post.replies).find(r => r.id === replyId);
+        if (!reply) return fail("Không tìm thấy phản hồi.");
+        if (!Array.isArray(reply.likes)) reply.likes = [];
+        const index = reply.likes.indexOf(s.username);
+        if (index >= 0) reply.likes.splice(index, 1);
+        else reply.likes.push(s.username);
+        writePosts(posts);
+        return { ok: true, liked: index < 0, count: reply.likes.length };
+    }
+
+    function hasLiked(target) {
+        const s = session();
+        return !!s && toArray(target && target.likes).indexOf(s.username) >= 0;
+    }
+
+    function getLatest(limit) {
+        const list = newestActivityFirst(readPosts().filter(p => p.status === "approved"));
+        return limit ? list.slice(0, limit) : list;
+    }
+
+    function search(query) {
+        const keyword = String(query || "").trim().toLowerCase();
+        const list = readPosts().filter(p => p.status === "approved");
+        if (!keyword) return list;
+        return list.filter(p => {
+            const haystack = [p.title, p.summary, p.content, p.category, p.author, p.authorName]
+                .join(" ").toLowerCase();
+            return haystack.indexOf(keyword) >= 0;
+        });
+    }
+
+    function getStats() {
+        const approved = readPosts().filter(p => p.status === "approved");
+        let replies = 0;
+        let views = 0;
+        approved.forEach(post => {
+            replies += toArray(post.replies).length;
+            views += getViews(post);
+        });
+        return { topics: approved.length, replies: replies, views: views };
+    }
+
+    function getAuthorStats(username) {
+        const target = String(username || "");
+        const user = (typeof SJAuth !== "undefined" && SJAuth.getUsers)
+            ? SJAuth.getUsers().find(u => u.username === target)
+            : null;
+        let threadCount = 0;
+        let replyCount = 0;
+        readPosts().forEach(post => {
+            if (post.author === target) threadCount++;
+            toArray(post.replies).forEach(reply => {
+                if (reply.author === target) replyCount++;
+            });
+        });
+        return {
+            user: user,
+            joinedAt: user ? user.createdAt : null,
+            role: user ? user.role : "user",
+            threadCount: threadCount,
+            replyCount: replyCount,
+            totalPosts: threadCount + replyCount
+        };
     }
 
     function removeReply(postId, replyId) {
@@ -258,6 +387,17 @@
         countReplies: countReplies,
         addReply: addReply,
         removeReply: removeReply,
+        incrementView: incrementView,
+        togglePostLike: togglePostLike,
+        toggleReplyLike: toggleReplyLike,
+        hasLiked: hasLiked,
+        countLikes: countLikes,
+        getViews: getViews,
+        getLatest: getLatest,
+        lastActivityAt: lastActivityAt,
+        search: search,
+        getStats: getStats,
+        getAuthorStats: getAuthorStats,
         countByStatus: countByStatus,
         renderBody: renderBody,
         formatDate: formatDate

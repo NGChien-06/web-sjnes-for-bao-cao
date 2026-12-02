@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chủ đề | Forum SJNES</title>
+    <title>Chủ đề | Diễn đàn SJNES</title>
     <link rel="icon" type="image/x-icon" href="IMAGES/SJNES.ico">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -14,143 +14,65 @@
 <body class="forum-detail-page">
     <header class="forum-detail-top">
         <a class="forum-detail-brand" href="INDEX.html#hero"><img src="IMAGES/SJNES.ico" alt=""> SJ<span>NES</span></a>
-        <nav aria-label="Điều hướng chủ đề"><a href="FORUM.html"><i class="fa-solid fa-arrow-left"></i> Tất cả chủ đề</a><a href="INDEX.html">Trang chủ</a></nav>
+        <nav aria-label="Điều hướng chủ đề">
+            <a href="FORUM.html"><i class="fa-solid fa-arrow-left"></i> Diễn đàn</a>
+            <a href="INDEX.html">Trang chủ</a>
+        </nav>
     </header>
-    <main class="forum-detail-main">
-        <div class="forum-detail-breadcrumb"><a href="FORUM.html">Forum</a><i class="fa-solid fa-chevron-right"></i><span id="postCrumb">CHỦ ĐỀ</span></div>
-        <article id="postArticle" class="forum-detail-card glass-panel hidden">
-            <div id="postStatusNote" class="auth-error hidden"></div>
-            <div class="forum-category" id="postCat"></div>
-            <h1 id="postTitle"></h1>
-            <p class="forum-detail-lead" id="postLead"></p>
-            <p class="post-byline" id="postByline"></p>
-            <div class="forum-detail-divider"></div>
-            <div class="forum-article-body" id="postBody"></div>
-        </article>
+
+    <main class="forum-detail-main forum-thread-main">
+        <nav class="forum-thread-breadcrumb" aria-label="Đường dẫn">
+            <a href="INDEX.html">Trang chủ</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <a href="FORUM.html">Diễn đàn</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span id="postCatCrumb">Chủ đề</span>
+        </nav>
+
         <section id="postMissing" class="forum-detail-card glass-panel hidden">
             <h1>Không tìm thấy chủ đề</h1>
             <p class="forum-detail-lead">Chủ đề không tồn tại, đang chờ kiểm duyệt hoặc đã bị gỡ.</p>
         </section>
 
-        <section id="replySection" class="forum-detail-card glass-panel reply-section hidden">
-            <div class="reply-head-row">
-                <h2>Phản hồi <span id="replyCount">(0)</span></h2>
+        <article id="postArticle" class="forum-thread-card glass-panel hidden">
+            <div class="thread-flags">
+                <span class="forum-category" id="postCat"></span>
+                <span id="postStatusNote" class="auth-error hidden"></span>
             </div>
-            <div id="replyList" class="reply-list"></div>
-            <p id="replyEmpty" class="empty-text hidden">Chưa có phản hồi nào. Hãy là người đầu tiên!</p>
+            <h1 id="postTitle"></h1>
+            <p class="thread-lead" id="postLead"></p>
+            <div class="thread-stats">
+                <span id="threadReplies">0 trả lời</span>
+                <span id="threadViews">0 lượt xem</span>
+            </div>
+        </article>
+
+        <div id="postList" class="forum-post-list"></div>
+        <div id="replyPagination" class="forum-pagination"></div>
+
+        <section id="replySection" class="forum-reply-editor glass-panel hidden">
+            <div class="reply-head-row">
+                <h2>Trả lời chủ đề <span id="replyCount">(0)</span></h2>
+            </div>
+            <div id="quotePreview" class="quote-preview hidden"></div>
             <form id="replyForm" class="auth-form post-form reply-form hidden">
-                <label for="replyContent">Viết phản hồi của bạn</label>
-                <textarea id="replyContent" class="post-field" rows="4" maxlength="2000" placeholder="Nhập nội dung phản hồi..." required></textarea>
+                <label for="replyContent">Nội dung trả lời</label>
+                <textarea id="replyContent" class="post-field" rows="5" maxlength="2000" placeholder="Nhập nội dung trả lời của bạn..." required></textarea>
                 <p id="replyError" class="auth-error hidden"></p>
-                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-comment-dots"></i> Gửi phản hồi</button>
+                <div class="reply-actions">
+                    <button type="button" id="cancelQuoteBtn" class="btn btn-secondary hidden"><i class="fa-solid fa-xmark"></i> Hủy trích dẫn</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-comment-dots"></i> Gửi trả lời</button>
+                </div>
             </form>
-            <p id="replyLoginNote" class="empty-text hidden">Bạn cần <a href="INDEX.html">đăng nhập</a> để phản hồi chủ đề này.</p>
+            <p id="replyLoginNote" class="empty-text hidden">Bạn cần <a href="INDEX.html">đăng nhập</a> để trả lời chủ đề này.</p>
         </section>
 
-        <a class="btn btn-secondary forum-back-button" href="FORUM.html"><i class="fa-solid fa-arrow-left"></i> Quay lại danh sách chủ đề</a>
+        <a class="btn btn-secondary forum-back-button" href="FORUM.html"><i class="fa-solid fa-arrow-left"></i> Quay lại diễn đàn</a>
     </main>
-    <footer class="forum-detail-footer">SJNES · Forum dự án</footer>
+
+    <footer class="forum-detail-footer">SJNES · Diễn đàn dự án</footer>
     <script src="JS/auth.js"></script>
     <script src="JS/forum.js"></script>
-    <script>
-        (function () {
-            const $ = id => document.getElementById(id);
-            const id = new URLSearchParams(location.search).get("id") || "";
-            const post = SJForum.getReadable(id);
-            if (!post) { $("postMissing").classList.remove("hidden"); return; }
-
-            document.title = post.title + " | Forum SJNES";
-            $("postCrumb").textContent = post.category;
-            $("postCat").textContent = post.category;
-            $("postTitle").textContent = post.title;
-            $("postLead").textContent = post.summary;
-            $("postByline").textContent = "Tác giả: " + post.authorName + " · " + SJForum.formatDate(post.createdAt);
-            SJForum.renderBody($("postBody"), post.content);
-            if (post.status !== "approved") {
-                const note = $("postStatusNote");
-                note.textContent = post.status === "pending"
-                    ? "Chủ đề đang chờ kiểm duyệt - chỉ bạn và quản trị viên nhìn thấy."
-                    : "Chủ đề bị từ chối" + (post.rejectReason ? ": " + post.rejectReason : ".");
-                note.classList.remove("hidden");
-            }
-            $("postArticle").classList.remove("hidden");
-
-            const replySection = $("replySection");
-            const replyList = $("replyList");
-            const replyEmpty = $("replyEmpty");
-            const replyForm = $("replyForm");
-            const replyContent = $("replyContent");
-            const replyError = $("replyError");
-            const replyLoginNote = $("replyLoginNote");
-            const replyCount = $("replyCount");
-            const session = typeof SJAuth !== "undefined" ? SJAuth.getSession() : null;
-
-            function renderReplies() {
-                const current = SJForum.getReadable(id);
-                if (!current) return;
-                const replies = SJForum.getReplies(current);
-                replyCount.textContent = "(" + replies.length + ")";
-                replyList.textContent = "";
-                replyEmpty.classList.toggle("hidden", replies.length > 0);
-                replies.forEach(reply => {
-                    const item = document.createElement("article");
-                    item.className = "reply-item";
-
-                    const head = document.createElement("div");
-                    head.className = "reply-head";
-                    const who = document.createElement("strong");
-                    who.textContent = reply.authorName;
-                    const when = document.createElement("small");
-                    when.textContent = SJForum.formatDate(reply.createdAt);
-                    head.appendChild(who);
-                    head.appendChild(when);
-
-                    const body = document.createElement("div");
-                    body.className = "reply-body";
-                    SJForum.renderBody(body, reply.content);
-
-                    item.appendChild(head);
-                    item.appendChild(body);
-
-                    if (session && (session.role === "admin" || session.username === reply.author)) {
-                        const del = document.createElement("button");
-                        del.type = "button";
-                        del.className = "admin-btn danger reply-delete";
-                        del.innerHTML = '<i class="fa-solid fa-trash"></i> Xóa';
-                        del.addEventListener("click", () => {
-                            if (!window.confirm("Xóa phản hồi này?")) return;
-                            const r = SJForum.removeReply(id, reply.id);
-                            if (!r.ok) { window.alert(r.message); return; }
-                            renderReplies();
-                        });
-                        item.appendChild(del);
-                    }
-                    replyList.appendChild(item);
-                });
-            }
-
-            if (session) {
-                replyForm.classList.remove("hidden");
-            } else {
-                replyLoginNote.classList.remove("hidden");
-            }
-
-            replyForm.addEventListener("submit", event => {
-                event.preventDefault();
-                replyError.classList.add("hidden");
-                const r = SJForum.addReply(id, replyContent.value);
-                if (!r.ok) {
-                    replyError.textContent = r.message;
-                    replyError.classList.remove("hidden");
-                    return;
-                }
-                replyContent.value = "";
-                renderReplies();
-            });
-
-            replySection.classList.remove("hidden");
-            renderReplies();
-        })();
-    </script>
+    <script src="JS/thread.js"></script>
 </body>
 </html>
