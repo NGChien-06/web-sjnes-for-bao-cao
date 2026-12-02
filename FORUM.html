@@ -64,8 +64,30 @@
                         <a href="NEW-POST.html" class="btn btn-primary forum-btn-sm"><i class="fa-solid fa-pen"></i> Tạo chủ đề</a>
                     </div>
 
+                    <!-- Thanh tìm kiếm & sắp xếp -->
+                    <div class="forum-controls glass-panel">
+                        <div class="forum-search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input id="forumSearch" type="search" placeholder="Tìm chủ đề, tác giả, chuyên mục...">
+                        </div>
+                        <div class="forum-sort" role="group" aria-label="Sắp xếp chủ đề">
+                            <button type="button" class="forum-sort-btn active" data-sort="latest"><i class="fa-solid fa-clock"></i> Mới nhất</button>
+                            <button type="button" class="forum-sort-btn" data-sort="replies"><i class="fa-solid fa-comments"></i> Trả lời</button>
+                            <button type="button" class="forum-sort-btn" data-sort="views"><i class="fa-solid fa-eye"></i> Lượt xem</button>
+                        </div>
+                        <select id="forumCategory" class="forum-select" aria-label="Lọc theo khu vực">
+                            <option value="all">Tất cả khu vực</option>
+                            <option value="du-an">Thông báo &amp; Dự án</option>
+                            <option value="ky-thuat">Kỹ thuật &amp; Phần cứng</option>
+                            <option value="am-thanh">Âm thanh &amp; Công cụ</option>
+                            <option value="cong-dong">Chủ đề cộng đồng</option>
+                            <option value="huong-dan">Hướng dẫn &amp; Hỏi đáp</option>
+                        </select>
+                    </div>
+                    <p id="forumNoResult" class="empty-text hidden">Không tìm thấy chủ đề phù hợp.</p>
+
                     <!-- Thông báo & Dự án -->
-                    <div class="forum-category-block glass-panel">
+                    <div class="forum-category-block glass-panel" data-block="du-an">
                         <div class="forum-category-head">
                             <span class="forum-category-icon blue"><i class="fa-solid fa-bullhorn"></i></span>
                             <div>
@@ -79,20 +101,22 @@
                             <span>Lượt xem</span>
                             <span>Hoạt động cuối</span>
                         </div>
-                        <a class="forum-topic" href="FORUM/sjnes-26.html" data-replies="12" data-views="248">
-                            <span class="forum-topic-avatar"><i class="fa-solid fa-gamepad"></i></span>
-                            <span class="forum-topic-main">
-                                <span class="forum-topic-title">SJNES 2.6 có gì mới?</span>
-                                <span class="forum-topic-meta">Bởi <b>Quản trị viên</b> · Chuyên mục Dự án</span>
-                            </span>
-                            <span class="forum-topic-count"><strong>12</strong><span>Trả lời</span></span>
-                            <span class="forum-topic-count"><strong>248</strong><span>Lượt xem</span></span>
-                            <span class="forum-topic-last"><span>2 giờ trước</span><small>Quản trị viên</small></span>
-                        </a>
+                        <div class="forum-topic-list">
+                            <a class="forum-topic" data-static="true" data-pinned="true" data-last="2026-12-02T08:00:00Z" data-replies="12" data-views="248" data-category="DỰ ÁN" data-author="Quản trị viên" data-title="SJNES 2.6 có gì mới?" href="FORUM/sjnes-26.html">
+                                <span class="forum-topic-avatar"><i class="fa-solid fa-gamepad"></i></span>
+                                <span class="forum-topic-main">
+                                    <span class="forum-topic-title">SJNES 2.6 có gì mới? <span class="forum-pin"><i class="fa-solid fa-thumbtack"></i> Ghim</span></span>
+                                    <span class="forum-topic-meta">Bởi <b>Quản trị viên</b> · Chuyên mục Dự án</span>
+                                </span>
+                                <span class="forum-topic-count"><strong>12</strong><span>Trả lời</span></span>
+                                <span class="forum-topic-count"><strong>248</strong><span>Lượt xem</span></span>
+                                <span class="forum-topic-last"><span>2 giờ trước</span><small>Quản trị viên</small></span>
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Kỹ thuật & Phần cứng -->
-                    <div class="forum-category-block glass-panel">
+                    <div class="forum-category-block glass-panel" data-block="ky-thuat">
                         <div class="forum-category-head">
                             <span class="forum-category-icon purple"><i class="fa-solid fa-microchip"></i></span>
                             <div>
@@ -106,30 +130,32 @@
                             <span>Lượt xem</span>
                             <span>Hoạt động cuối</span>
                         </div>
-                        <a class="forum-topic" href="FORUM/fds.html" data-replies="8" data-views="176">
-                            <span class="forum-topic-avatar"><i class="fa-solid fa-compact-disc"></i></span>
-                            <span class="forum-topic-main">
-                                <span class="forum-topic-title">Famicom Disk System (FDS)</span>
-                                <span class="forum-topic-meta">Bởi <b>Quản trị viên</b> · Chuyên mục Phần cứng</span>
-                            </span>
-                            <span class="forum-topic-count"><strong>8</strong><span>Trả lời</span></span>
-                            <span class="forum-topic-count"><strong>176</strong><span>Lượt xem</span></span>
-                            <span class="forum-topic-last"><span>Hôm qua</span><small>Quản trị viên</small></span>
-                        </a>
-                        <a class="forum-topic" href="INDEX.html#architecture" data-replies="5" data-views="132">
-                            <span class="forum-topic-avatar"><i class="fa-solid fa-sitemap"></i></span>
-                            <span class="forum-topic-main">
-                                <span class="forum-topic-title">Kiến trúc CPU 2A03 &amp; PPU 2C02</span>
-                                <span class="forum-topic-meta">Bởi <b>Quản trị viên</b> · Chuyên mục Phần cứng</span>
-                            </span>
-                            <span class="forum-topic-count"><strong>5</strong><span>Trả lời</span></span>
-                            <span class="forum-topic-count"><strong>132</strong><span>Lượt xem</span></span>
-                            <span class="forum-topic-last"><span>2 ngày trước</span><small>Quản trị viên</small></span>
-                        </a>
+                        <div class="forum-topic-list">
+                            <a class="forum-topic" data-static="true" data-last="2026-12-01T09:00:00Z" data-replies="8" data-views="176" data-category="PHẦN CỨNG" data-author="Quản trị viên" data-title="Famicom Disk System (FDS)" href="FORUM/fds.html">
+                                <span class="forum-topic-avatar"><i class="fa-solid fa-compact-disc"></i></span>
+                                <span class="forum-topic-main">
+                                    <span class="forum-topic-title">Famicom Disk System (FDS)</span>
+                                    <span class="forum-topic-meta">Bởi <b>Quản trị viên</b> · Chuyên mục Phần cứng</span>
+                                </span>
+                                <span class="forum-topic-count"><strong>8</strong><span>Trả lời</span></span>
+                                <span class="forum-topic-count"><strong>176</strong><span>Lượt xem</span></span>
+                                <span class="forum-topic-last"><span>Hôm qua</span><small>Quản trị viên</small></span>
+                            </a>
+                            <a class="forum-topic" data-static="true" data-last="2026-11-30T09:00:00Z" data-replies="5" data-views="132" data-category="PHẦN CỨNG" data-author="Quản trị viên" data-title="Kiến trúc CPU 2A03 và PPU 2C02" href="INDEX.html#architecture">
+                                <span class="forum-topic-avatar"><i class="fa-solid fa-sitemap"></i></span>
+                                <span class="forum-topic-main">
+                                    <span class="forum-topic-title">Kiến trúc CPU 2A03 &amp; PPU 2C02</span>
+                                    <span class="forum-topic-meta">Bởi <b>Quản trị viên</b> · Chuyên mục Phần cứng</span>
+                                </span>
+                                <span class="forum-topic-count"><strong>5</strong><span>Trả lời</span></span>
+                                <span class="forum-topic-count"><strong>132</strong><span>Lượt xem</span></span>
+                                <span class="forum-topic-last"><span>2 ngày trước</span><small>Quản trị viên</small></span>
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Âm thanh & Công cụ -->
-                    <div class="forum-category-block glass-panel">
+                    <div class="forum-category-block glass-panel" data-block="am-thanh">
                         <div class="forum-category-head">
                             <span class="forum-category-icon green"><i class="fa-solid fa-music"></i></span>
                             <div>
@@ -143,30 +169,32 @@
                             <span>Lượt xem</span>
                             <span>Hoạt động cuối</span>
                         </div>
-                        <a class="forum-topic" href="FORUM/nsf-music.html" data-replies="9" data-views="210">
-                            <span class="forum-topic-avatar"><i class="fa-solid fa-headphones"></i></span>
-                            <span class="forum-topic-main">
-                                <span class="forum-topic-title">Nghe nhạc NSF bằng SJNES</span>
-                                <span class="forum-topic-meta">Bởi <b>Quản trị viên</b> · Chuyên mục Âm thanh</span>
-                            </span>
-                            <span class="forum-topic-count"><strong>9</strong><span>Trả lời</span></span>
-                            <span class="forum-topic-count"><strong>210</strong><span>Lượt xem</span></span>
-                            <span class="forum-topic-last"><span>3 ngày trước</span><small>Quản trị viên</small></span>
-                        </a>
-                        <a class="forum-topic" href="FORUM/sound-monitor.html" data-replies="4" data-views="98">
-                            <span class="forum-topic-avatar"><i class="fa-solid fa-wave-square"></i></span>
-                            <span class="forum-topic-main">
-                                <span class="forum-topic-title">Quan sát âm thanh NES với EQ/oscilloscope</span>
-                                <span class="forum-topic-meta">Bởi <b>Quản trị viên</b> · Chuyên mục Công cụ</span>
-                            </span>
-                            <span class="forum-topic-count"><strong>4</strong><span>Trả lời</span></span>
-                            <span class="forum-topic-count"><strong>98</strong><span>Lượt xem</span></span>
-                            <span class="forum-topic-last"><span>4 ngày trước</span><small>Quản trị viên</small></span>
-                        </a>
+                        <div class="forum-topic-list">
+                            <a class="forum-topic" data-static="true" data-last="2026-11-29T09:00:00Z" data-replies="9" data-views="210" data-category="ÂM THANH" data-author="Quản trị viên" data-title="Nghe nhạc NSF bằng SJNES" href="FORUM/nsf-music.html">
+                                <span class="forum-topic-avatar"><i class="fa-solid fa-headphones"></i></span>
+                                <span class="forum-topic-main">
+                                    <span class="forum-topic-title">Nghe nhạc NSF bằng SJNES</span>
+                                    <span class="forum-topic-meta">Bởi <b>Quản trị viên</b> · Chuyên mục Âm thanh</span>
+                                </span>
+                                <span class="forum-topic-count"><strong>9</strong><span>Trả lời</span></span>
+                                <span class="forum-topic-count"><strong>210</strong><span>Lượt xem</span></span>
+                                <span class="forum-topic-last"><span>3 ngày trước</span><small>Quản trị viên</small></span>
+                            </a>
+                            <a class="forum-topic" data-static="true" data-last="2026-11-28T09:00:00Z" data-replies="4" data-views="98" data-category="CÔNG CỤ" data-author="Quản trị viên" data-title="Quan sát âm thanh NES với EQ/oscilloscope" href="FORUM/sound-monitor.html">
+                                <span class="forum-topic-avatar"><i class="fa-solid fa-wave-square"></i></span>
+                                <span class="forum-topic-main">
+                                    <span class="forum-topic-title">Quan sát âm thanh NES với EQ/oscilloscope</span>
+                                    <span class="forum-topic-meta">Bởi <b>Quản trị viên</b> · Chuyên mục Công cụ</span>
+                                </span>
+                                <span class="forum-topic-count"><strong>4</strong><span>Trả lời</span></span>
+                                <span class="forum-topic-count"><strong>98</strong><span>Lượt xem</span></span>
+                                <span class="forum-topic-last"><span>4 ngày trước</span><small>Quản trị viên</small></span>
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Chủ đề cộng đồng (động) -->
-                    <div id="communityPosts" class="forum-category-block glass-panel hidden">
+                    <div id="communityPosts" class="forum-category-block glass-panel hidden" data-block="cong-dong">
                         <div class="forum-category-head">
                             <span class="forum-category-icon red"><i class="fa-solid fa-users"></i></span>
                             <div>
@@ -180,11 +208,11 @@
                             <span>Lượt xem</span>
                             <span>Hoạt động cuối</span>
                         </div>
-                        <div id="communityTopicList"></div>
+                        <div id="communityTopicList" class="forum-topic-list"></div>
                     </div>
 
                     <!-- Hướng dẫn -->
-                    <div class="forum-category-block glass-panel">
+                    <div class="forum-category-block glass-panel" data-block="huong-dan">
                         <div class="forum-category-head">
                             <span class="forum-category-icon blue"><i class="fa-solid fa-circle-question"></i></span>
                             <div>
@@ -198,16 +226,18 @@
                             <span>Lượt xem</span>
                             <span>Hoạt động cuối</span>
                         </div>
-                        <a class="forum-topic" href="FORUM/guide.html" data-replies="6" data-views="154">
-                            <span class="forum-topic-avatar"><i class="fa-solid fa-book-open"></i></span>
-                            <span class="forum-topic-main">
-                                <span class="forum-topic-title">Cách tạo chủ đề mới trên diễn đàn</span>
-                                <span class="forum-topic-meta">Bởi <b>Quản trị viên</b> · Chuyên mục Hướng dẫn</span>
-                            </span>
-                            <span class="forum-topic-count"><strong>6</strong><span>Trả lời</span></span>
-                            <span class="forum-topic-count"><strong>154</strong><span>Lượt xem</span></span>
-                            <span class="forum-topic-last"><span>5 ngày trước</span><small>Quản trị viên</small></span>
-                        </a>
+                        <div class="forum-topic-list">
+                            <a class="forum-topic" data-static="true" data-last="2026-11-27T09:00:00Z" data-replies="6" data-views="154" data-category="HƯỚNG DẪN" data-author="Quản trị viên" data-title="Cách tạo chủ đề mới trên diễn đàn" href="FORUM/guide.html">
+                                <span class="forum-topic-avatar"><i class="fa-solid fa-book-open"></i></span>
+                                <span class="forum-topic-main">
+                                    <span class="forum-topic-title">Cách tạo chủ đề mới trên diễn đàn</span>
+                                    <span class="forum-topic-meta">Bởi <b>Quản trị viên</b> · Chuyên mục Hướng dẫn</span>
+                                </span>
+                                <span class="forum-topic-count"><strong>6</strong><span>Trả lời</span></span>
+                                <span class="forum-topic-count"><strong>154</strong><span>Lượt xem</span></span>
+                                <span class="forum-topic-last"><span>5 ngày trước</span><small>Quản trị viên</small></span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -226,6 +256,11 @@
                             <li><span>Thành viên</span><strong id="forumMemberStatSide">0</strong></li>
                             <li><span>Chủ đề mới nhất</span><strong id="forumLatestTopic">—</strong></li>
                         </ul>
+                    </div>
+
+                    <div id="forumActivityCard" class="forum-side-card glass-panel hidden">
+                        <h3><i class="fa-solid fa-bolt"></i> Bài mới nhất</h3>
+                        <ul id="forumActivityList" class="forum-latest-list"></ul>
                     </div>
 
                     <div class="forum-side-card glass-panel">
@@ -250,84 +285,7 @@
     </footer>
     <script src="JS/auth.js"></script>
     <script src="JS/forum.js"></script>
-    <script>
-        (function () {
-            const posts = SJForum.getApproved();
-            const list = document.getElementById('communityTopicList');
-            const wrap = document.getElementById('communityPosts');
-            const latestTopic = document.getElementById('forumLatestTopic');
-
-            let totalReplies = 0;
-            document.querySelectorAll('.forum-topic[data-replies]').forEach(row => {
-                totalReplies += parseInt(row.dataset.replies, 10) || 0;
-            });
-
-            if (posts.length) {
-                if (latestTopic) latestTopic.textContent = posts[0].title;
-                posts.forEach(post => {
-                    totalReplies += SJForum.countReplies(post);
-
-                    const row = document.createElement('a');
-                    row.className = 'forum-topic';
-                    row.href = 'POST.html?id=' + encodeURIComponent(post.id);
-
-                    const avatar = document.createElement('span');
-                    avatar.className = 'forum-topic-avatar';
-                    avatar.innerHTML = '<i class="fa-solid fa-comment-dots"></i>';
-
-                    const main = document.createElement('span');
-                    main.className = 'forum-topic-main';
-                    const title = document.createElement('span');
-                    title.className = 'forum-topic-title';
-                    title.textContent = post.title;
-                    const meta = document.createElement('span');
-                    meta.className = 'forum-topic-meta';
-                    meta.textContent = 'Bởi ' + post.authorName + ' · ' + post.category;
-                    main.appendChild(title);
-                    main.appendChild(meta);
-
-                    const replies = document.createElement('span');
-                    replies.className = 'forum-topic-count';
-                    replies.innerHTML = '<strong>' + SJForum.countReplies(post) + '</strong><span>Trả lời</span>';
-
-                    const views = document.createElement('span');
-                    views.className = 'forum-topic-count';
-                    views.innerHTML = '<strong>0</strong><span>Lượt xem</span>';
-
-                    const last = document.createElement('span');
-                    last.className = 'forum-topic-last';
-                    const when = document.createElement('span');
-                    when.textContent = SJForum.formatDate(post.createdAt);
-                    const who = document.createElement('small');
-                    who.textContent = post.authorName;
-                    last.appendChild(when);
-                    last.appendChild(who);
-
-                    row.appendChild(avatar);
-                    row.appendChild(main);
-                    row.appendChild(replies);
-                    row.appendChild(views);
-                    row.appendChild(last);
-                    list.appendChild(row);
-                });
-                wrap.classList.remove('hidden');
-            }
-
-            const topicCount = document.querySelectorAll('.forum-topic').length;
-            const replyTargets = ['forumReplyStat', 'forumReplyStatSide'];
-            const topicTargets = ['forumTopicStat', 'forumTopicStatSide'];
-            replyTargets.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = totalReplies; });
-            topicTargets.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = topicCount; });
-
-            if (typeof SJAuth !== 'undefined') {
-                const members = SJAuth.getUsers().length;
-                ['forumMemberStat', 'forumMemberStatSide'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.textContent = members;
-                });
-            }
-        })();
-    </script>
+    <script src="JS/forum-list.js"></script>
     <script>
         const mobileToggle = document.getElementById('mobileToggle');
         const navMenu = document.getElementById('navMenu');
