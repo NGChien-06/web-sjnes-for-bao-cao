@@ -37,6 +37,7 @@
         <h1>Danh sách game tương thích</h1>
         <p class="compat-sub">Kết quả chạy thử các game NES trên SJNES. Đăng nhập để gửi báo cáo của bạn.</p>
 
+		<div id="listView">
         <section class="compat-tools">
             <input id="cSearch" type="search" placeholder="Tìm theo tên game, mapper...">
             <select id="cStatus">
@@ -50,20 +51,32 @@
                 <option value="name">Sắp xếp: Tên A-Z</option>
                 <option value="status">Sắp xếp: Trạng thái</option>
                 <option value="mapper">Sắp xếp: Mapper</option>
+				<option value="count">Sắp xếp: Nhiều báo cáo</option>
             </select>
+            <button type="button" id="cExport" class="compat-btn">Xuất CSV</button>
         </section>
 
         <p id="cCount" class="compat-sub"></p>
+		<div id="cStats" class="compat-stats"></div>
         <div class="compat-scroll">
             <table class="compat-table">
                 <thead>
-                    <tr><th>Game</th><th>Mapper</th><th>Trạng thái</th><th>Ghi chú</th><th>Nguồn</th><th></th></tr>
+                    <tr><th>Game</th><th>Mapper</th><th>Kết quả tổng hợp</th><th>Báo cáo</th><th></th></tr>
                 </thead>
                 <tbody id="cBody"></tbody>
             </table>
         </div>
         <p id="cEmpty" class="compat-sub" hidden>Không có game nào phù hợp.</p>
+			</div>
 
+		<section id="detailView" hidden>
+    <p><a href="#">&larr; Quay lại danh sách</a></p>
+    <h2 id="dName"></h2>
+    <p id="dMeta" class="compat-sub"></p>
+    <div id="dBar" class="compat-bar"></div>
+    <div id="dList"></div>
+</section>
+		
         <section class="compat-form-box">
             <h2>Gửi báo cáo tương thích</h2>
             <p id="cLoginNote" class="compat-sub" hidden>Bạn cần đăng nhập ở trang chủ để gửi báo cáo.</p>

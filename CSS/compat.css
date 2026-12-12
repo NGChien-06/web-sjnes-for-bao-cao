@@ -20,8 +20,28 @@
 .badge-broken { background: #a63a3a; }
 .compat-form-box { margin-top: 32px; padding: 16px; border: 1px solid #23274a; border-radius: 10px; }
 .compat-form-box form { display: flex; flex-wrap: wrap; gap: 10px; }
-.compat-form-box button, .compat-table button {
+.compat-form-box button, .compat-table button, .compat-btn {
     padding: 8px 16px; border: 0; border-radius: 6px; cursor: pointer;
     background: #2f6fd1; color: #fff;
 }
+
 .compat-error { width: 100%; margin: 0; color: #ff6b6b; }
+.compat-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+.stat-chip {
+    padding: 6px 14px; border: 2px solid transparent; border-radius: 999px;
+    color: #fff; font-weight: 600; cursor: pointer; opacity: .85;
+}
+.stat-chip:hover { opacity: 1; }
+.stat-chip.is-on { border-color: #fff; opacity: 1; }
+
+.compat-bar { display: flex; border-radius: 8px; overflow: hidden; margin: 12px 0 20px; }
+.bar-seg { box-sizing: border-box; padding: 6px 8px; font-size: 13px; font-weight: 600;
+    color: #fff; white-space: nowrap; overflow: hidden; }
+.report-card { border: 1px solid #23274a; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+.report-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: #9aa0b5; }
+.report-card p { margin: 10px 0; }
+.report-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.vote-btn { padding: 6px 12px; border: 1px solid #2c3050; border-radius: 6px;
+    background: #161a2c; color: #e6e8f0; cursor: pointer; }
+.vote-btn.is-on { background: #2f6fd1; border-color: #2f6fd1; }
+.vote-btn:disabled { opacity: .5; cursor: not-allowed; }
