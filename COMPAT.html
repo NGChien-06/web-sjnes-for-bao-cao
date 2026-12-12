@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game tương thích | SJNES</title>
+    <link rel="icon" type="image/x-icon" href="IMAGES/SJNES.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="CSS/main.css">
+    <link rel="stylesheet" href="CSS/auth.css">
+    <link rel="stylesheet" href="CSS/compat.css">
+</head>
+<body>
+<a class="forum-skip-link" href="#compat-main">Bỏ qua điều hướng</a>    <header class="main-header">
+        <div class="header-container">
+            <a href="INDEX.html#hero" class="logo" aria-label="SJNES - về trang chủ">
+                <img src="IMAGES/SJNES.ico" alt="" class="logo-img">
+                <span class="logo-text">SJ<span class="logo-accent">NES</span></span>
+            </a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="navMenu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+ <nav class="nav-menu" id="navMenu" aria-label="Điều hướng chính">
+    <a href="INDEX.html#hero" class="nav-link"><i class="fa-solid fa-house"></i> Trang chủ</a>
+    <a href="INDEX.html#about" class="nav-link"><i class="fa-solid fa-circle-info"></i> Giới thiệu</a>
+    <a href="INDEX.html#features" class="nav-link"><i class="fa-solid fa-microchip"></i> Tính năng</a>
+    <a href="FORUM.html" class="nav-link"><i class="fa-solid fa-comments"></i> Diễn đàn</a>
+    <a href="COMPAT.html" class="nav-link active" aria-current="page"><i class="fa-solid fa-gamepad"></i> Tương thích</a>
+    <a href="INDEX.html#download" class="nav-link nav-btn-download"><i class="fa-solid fa-download"></i> Tải về</a>
+</nav>
+        </div>
+    </header>
+    <main class="compat-wrap" id="compat-main">
+        <h1>Danh sách game tương thích</h1>
+        <p class="compat-sub">Kết quả chạy thử các game NES trên SJNES. Đăng nhập để gửi báo cáo của bạn.</p>
+
+        <section class="compat-tools">
+            <input id="cSearch" type="search" placeholder="Tìm theo tên game, mapper...">
+            <select id="cStatus">
+                <option value="">Tất cả trạng thái</option>
+                <option value="perfect">Hoàn hảo</option>
+                <option value="good">Chạy tốt</option>
+                <option value="minor">Lỗi nhẹ</option>
+                <option value="broken">Không chạy</option>
+            </select>
+            <select id="cSort">
+                <option value="name">Sắp xếp: Tên A-Z</option>
+                <option value="status">Sắp xếp: Trạng thái</option>
+                <option value="mapper">Sắp xếp: Mapper</option>
+            </select>
+        </section>
+
+        <p id="cCount" class="compat-sub"></p>
+        <div class="compat-scroll">
+            <table class="compat-table">
+                <thead>
+                    <tr><th>Game</th><th>Mapper</th><th>Trạng thái</th><th>Ghi chú</th><th>Nguồn</th><th></th></tr>
+                </thead>
+                <tbody id="cBody"></tbody>
+            </table>
+        </div>
+        <p id="cEmpty" class="compat-sub" hidden>Không có game nào phù hợp.</p>
+
+        <section class="compat-form-box">
+            <h2>Gửi báo cáo tương thích</h2>
+            <p id="cLoginNote" class="compat-sub" hidden>Bạn cần đăng nhập ở trang chủ để gửi báo cáo.</p>
+            <form id="cForm" hidden>
+                <input id="fName" type="text" placeholder="Tên game" maxlength="80" required>
+                <input id="fMapper" type="number" placeholder="Mapper (số)" min="0" max="255" required>
+                <select id="fStatus">
+                    <option value="perfect">Hoàn hảo</option>
+                    <option value="good">Chạy tốt</option>
+                    <option value="minor">Lỗi nhẹ</option>
+                    <option value="broken">Không chạy</option>
+                </select>
+                <input id="fNote" type="text" placeholder="Ghi chú (lỗi gặp phải, ...)" maxlength="200">
+                <button type="submit">Gửi</button>
+                <p id="cError" class="compat-error" hidden></p>
+            </form>
+        </section>
+    </main>
+
+	    <footer class="main-footer forum-footer">
+        <div class="container forum-footer-inner">
+            <a href="INDEX.html#hero" class="logo"><img src="IMAGES/SJNES.ico" alt="" class="logo-img"><span class="logo-text">SJ<span class="logo-accent">NES</span></span></a>
+            <p>Game tương thích · <a href="INDEX.html">Quay về trang chủ</a> · <a href="FORUM.html">Diễn đàn</a></p>
+        </div>
+    </footer>
+        <script src="JS/auth.js"></script>
+    <script src="JS/compat.js"></script>
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = navMenu.classList.toggle('open');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            mobileToggle.innerHTML = isOpen ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>' : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+        });
+        navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+            navMenu.classList.remove('open');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            mobileToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+        }));
+    </script>
+</body>
+</html>
+</html>

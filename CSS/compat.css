@@ -1,0 +1,27 @@
+[hidden] { display: none !important; }
+
+.compat-wrap { max-width: 1000px; margin: 0 auto; padding: 100px 16px 40px; }
+.compat-sub { color: #9aa0b5; }
+.compat-tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.compat-tools input, .compat-tools select,
+.compat-form-box input, .compat-form-box select {
+    padding: 10px; border-radius: 6px; border: 1px solid #2c3050;
+    background: #161a2c; color: inherit;
+}
+.compat-tools input { flex: 1; min-width: 200px; }
+.compat-scroll { overflow-x: auto; }
+.compat-table { width: 100%; border-collapse: collapse; }
+.compat-table th, .compat-table td { padding: 10px; border-bottom: 1px solid #23274a; text-align: left; }
+.compat-table th { color: #9aa0b5; font-weight: 600; }
+.badge { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.badge-perfect { background: #1f7a45; }
+.badge-good { background: #2f6fd1; }
+.badge-minor { background: #b9831b; }
+.badge-broken { background: #a63a3a; }
+.compat-form-box { margin-top: 32px; padding: 16px; border: 1px solid #23274a; border-radius: 10px; }
+.compat-form-box form { display: flex; flex-wrap: wrap; gap: 10px; }
+.compat-form-box button, .compat-table button {
+    padding: 8px 16px; border: 0; border-radius: 6px; cursor: pointer;
+    background: #2f6fd1; color: #fff;
+}
+.compat-error { width: 100%; margin: 0; color: #ff6b6b; }
