@@ -91,6 +91,8 @@ Nội dung chủ đề và phản hồi là văn bản thường (tách đoạn 
 - **Bình chọn Đồng ý / Không đồng ý** cho từng báo cáo (mỗi người một phiếu, không tự bình chọn báo cáo của mình). Kết quả tổng hợp của game tính theo trọng số `1 + đồng ý - không đồng ý` của mỗi báo cáo (tối thiểu 0,5); hòa thì chọn trạng thái xấu hơn.
 - **Phân quyền xóa:** admin xóa được mọi báo cáo; người dùng chỉ xóa được báo cáo do mình gửi. Mỗi lần gửi hoặc xóa đều ghi vào nhật ký hoạt động ở `ADMIN.html`.
 - Dữ liệu lưu trong `localStorage` với các khóa `sjnes_compat_v1` (báo cáo), `sjnes_compat_votes_v1` (bình chọn), `sjnes_compat_hidden_v1` (báo cáo mẫu đã bị xóa). Các báo cáo mẫu ban đầu khai báo trong mảng `SEED` của `JS/compat.js`.
+- **Yêu thích game** và bộ lọc "Yêu thích"; mục **"Báo cáo của tôi"**; **sửa báo cáo** của mình (có nhãn đã chỉnh sửa); admin **ghim game** lên đầu danh sách; **phân trang** và sắp xếp theo mới cập nhật.
+- Dữ liệu `localStorage` thêm 2 khóa: `sjnes_compat_favs_v1` (yêu thích), `sjnes_compat_pins_v1` (game ghim).
 
 ## Chạy dự án
 

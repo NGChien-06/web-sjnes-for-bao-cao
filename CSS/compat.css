@@ -45,3 +45,19 @@
     background: #161a2c; color: #e6e8f0; cursor: pointer; }
 .vote-btn.is-on { background: #2f6fd1; border-color: #2f6fd1; }
 .vote-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.compat-check { display: inline-flex; align-items: center; gap: 6px; color: #9aa0b5; }
+a.compat-btn { text-decoration: none; display: inline-block; }
+.compat-table .fav-btn { background: transparent; padding: 2px 8px; font-size: 20px; color: #ff6b81; }
+.compat-table .fav-btn.is-on { color: #ff4d6d; }
+.compat-table .fav-btn:disabled { opacity: .35; cursor: not-allowed; }
+.pin-tag { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #3a3f6b; color: #fff; font-size: 12px; }
+.compat-pager { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+.pager-btn { padding: 6px 12px; border: 1px solid #2c3050; border-radius: 6px; background: #161a2c; color: #e6e8f0; cursor: pointer; }
+.pager-btn.active { background: #2f6fd1; border-color: #2f6fd1; }
+.pager-btn:disabled { opacity: .4; cursor: not-allowed; }
+.report-edit { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.report-edit input, .report-edit select { padding: 8px; border-radius: 6px; border: 1px solid #2c3050; background: #161a2c; color: inherit; }
+.report-edit input { flex: 1; min-width: 180px; }
+
+.compat-check input { flex: none; min-width: 0; width: auto; }
